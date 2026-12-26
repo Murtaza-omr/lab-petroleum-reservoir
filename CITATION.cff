@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 32 — Petroleum & Reservoir Engineering Lab"
+abstract: "Interactive bilingual educational university lab (MURTAZA ENGINEERING & TECHNOLOGY LABS): steady radial Darcy flow and productivity index with Vogel IPR, volumetric OOIP and recovery factor (labelled simplified material balance without water influx or gas cap), Arps decline curves with exact closed-form cumulative, Horner well-test analysis with labelled approximate p* and radius of investigation, Corey relative permeability and fractional flow, and strict production CSV analysis with an exponential-decline ln-q fit. Simplified models labelled with documented limits. Educational only: not well design, official reserves assessment, safety or operations decisions."
+type: software
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-26"
+url: "https://murtaza-omr.github.io/lab-petroleum-reservoir/"
+repository-code: "https://github.com/Murtaza-omr/lab-petroleum-reservoir"
+license: MIT
+keywords:
+  - petroleum engineering
+  - reservoir engineering
+  - Darcy flow
+  - Vogel IPR
+  - OOIP
+  - Arps decline
+  - Horner well test
+  - Corey relative permeability

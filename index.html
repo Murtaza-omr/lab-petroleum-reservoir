@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 32 — مختبر هندسة النفط والمكامن | Petroleum &amp; Reservoir Engineering Lab</title>
+<link rel="canonical" href="https://murtaza-omr.github.io/lab-petroleum-reservoir/">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-petroleum-reservoir/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LAB 32 — Petroleum &amp; Reservoir Engineering Lab">
+<meta property="og:description" content="Interactive bilingual university lab: radial Darcy flow and Vogel IPR, volumetric OOIP &amp; recovery factor, Arps decline, Horner well test, Corey relative permeability, strict production CSV decline fit. Developer Mortada.">
+<meta name="theme-color" content="#050914">
+<meta name="author" content="Developer Mortada / المطور مرتضى">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ef4444'/%3E%3Ccircle cx='36' cy='44' r='9' fill='white'/%3E%3Ccircle cx='64' cy='44' r='9' fill='white'/%3E%3Ccircle cx='36' cy='46' r='4' fill='%23111827'/%3E%3Ccircle cx='64' cy='46' r='4' fill='%23111827'/%3E%3C/svg%3E">
+<meta name="description" content="LAB 32 bilingual petroleum and reservoir engineering lab: Darcy radial flow, Vogel IPR, volumetric OOIP &amp; recovery factor, Arps decline, Horner well test, Corey relative permeability, strict CSV production analysis. Educational only. Developer Mortada.">
+<style>
+:root{--bg:#050914;--bg2:#0a1226;--card:rgba(16,28,54,.72);--card2:rgba(20,36,68,.85);--line:rgba(125,211,252,.28);--txt:#eef6ff;--mut:#a9bedd;--em:#34d399;--cy:#7dd3fc;--vi:#c084fc;--amber:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(192,132,252,.22),transparent 60%),radial-gradient(900px 550px at 8% 0%,rgba(52,211,153,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 90px;position:relative;z-index:1}
+a{color:var(--cy)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+#scrollProg{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi));z-index:70}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 4px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:.86rem;color:var(--cy)}.brand small{display:block;color:var(--mut);letter-spacing:0;font-weight:600}
+.langbtns{display:flex;gap:8px}
+button{cursor:pointer;border:1px solid var(--line);background:linear-gradient(120deg,rgba(52,211,153,.25),rgba(125,211,252,.25),rgba(192,132,252,.28),rgba(52,211,153,.25));background-size:220% 100%;color:var(--txt);border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;animation:flow 7s linear infinite;transition:transform .18s,box-shadow .18s;min-height:44px}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(125,211,252,.28)}
+button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--em)}
+@keyframes flow{to{background-position:220% 0}}
+.hero{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(8,15,34,.78);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 42px rgba(125,211,252,.14)}
+.hero::before{content:"";position:absolute;inset:0;padding:2px;border-radius:24px;background:conic-gradient(from var(--ang,0deg),var(--em),var(--cy),var(--vi),var(--em));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinang 9s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes spinang{to{--ang:360deg}}
+#heroCanvas{display:block;width:100%;height:300px}
+.heroTxt{padding:6px 22px 22px;text-align:center}
+h1{margin:4px 0 6px;font-size:clamp(1.7rem,5.4vw,3.1rem);line-height:1.25;background:linear-gradient(100deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 14px rgba(125,211,252,.35))}
+.sub{color:var(--mut);max-width:900px;margin:0 auto}.credit{font-weight:800;color:var(--em);margin-top:10px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav.toc a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(16,28,54,.7);font-size:.9rem;font-weight:700}
+nav.toc a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(52,211,153,.3)}
+section.card,.dash{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.38);position:relative;overflow:hidden}
+section.card::before,.dash::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;animation:flow 6s linear infinite}
+h2{margin:2px 0 8px;font-size:clamp(1.2rem,3.4vw,1.6rem);display:flex;align-items:center;gap:10px}
+h2 .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(125,211,252,.14);border:1px solid var(--line)}
+h2 svg{width:24px;height:24px;stroke:var(--cy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(8deg)}}
+.desc{color:var(--mut);margin:4px 0 10px}
+.eq{direction:ltr;text-align:center;font-family:Georgia,"Times New Roman",serif;background:rgba(5,10,24,.65);border:1px dashed rgba(125,211,252,.4);border-radius:12px;padding:9px 12px;margin:10px 0;color:#d9f6ff;overflow-x:auto;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-weight:700;font-size:.92rem}.field .unit{color:var(--mut);font-weight:600;font-size:.82rem}
+input,select,textarea{min-width:0;background:rgba(5,10,24,.82);color:var(--txt);border:1.5px solid #7dd3fc;border-radius:10px;padding:9px 11px;font:inherit;width:100%}
+input:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:12px 0}
+.res{background:var(--card2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 13px}
+.res .k{color:var(--mut);font-size:.86rem;font-weight:700}
+.res .v{font-size:1.2rem;font-weight:800;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.res .u,.kpi .u{color:var(--mut);font-size:.82rem;font-weight:700}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.1);color:#fde68a;border-radius:12px;padding:9px 13px;margin:10px 0}
+.warn:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{color:var(--mut);font-size:.92rem;border-inline-start:3px solid var(--vi);padding-inline-start:11px;margin:10px 0}
+canvas.chart{display:block;width:100%;height:235px;background:rgba(5,10,24,.55);border:1px solid rgba(125,211,252,.2);border-radius:14px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;margin:12px 0}
+.kpi{background:var(--card2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:2.1s}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(125,211,252,0)}50%{box-shadow:0 0 20px rgba(125,211,252,.32)}}
+.kpi .k{color:var(--mut);font-size:.82rem;font-weight:800;min-height:2.4em}
+.kpi .v{font-size:1.26rem;font-weight:900;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.kpi.changed{animation:kpiPop .65s ease}@keyframes kpiPop{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.log{background:rgba(5,10,24,.6);border:1px solid rgba(125,211,252,.2);border-radius:14px;padding:10px 16px;max-height:170px;overflow:auto}
+.log li{margin:4px 0;color:var(--mut);font-size:.92rem}.log time{color:var(--cy);font-weight:700}
+.tblWrap{overflow-x:auto;border:1px solid rgba(125,211,252,.22);border-radius:14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}caption{text-align:start;font-weight:700;color:var(--cy);padding:8px 10px}
+th,td{padding:7px 10px;border-bottom:1px solid rgba(125,211,252,.15);text-align:start;white-space:nowrap}
+th{color:var(--cy);background:rgba(10,20,44,.85)}
+textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+.btnRow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);text-align:center}
+footer .big{color:var(--txt);font-weight:800}
+.skip{position:absolute;inset-inline-start:10px;top:-60px;z-index:80;background:#0a1226;padding:10px 16px;border-radius:10px}.skip:focus{top:10px}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 30px rgba(239,68,68,.5);z-index:60;display:grid;place-items:center;padding:0;animation:none}
+#sabBtn:hover{transform:scale(1.07)}
+.eyes{display:flex;gap:11px}.eye{width:15px;height:19px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.pupil{width:7px;height:9px;background:#111827;border-radius:50%;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(92vw,390px);max-height:min(72vh,600px);display:none;flex-direction:column;background:rgba(8,15,34,.97);border:1px solid var(--line);border-radius:20px;z-index:61;box-shadow:0 22px 55px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex;animation:sabIn .3s ease}@keyframes sabIn{from{opacity:.35;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#sabHead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(100deg,rgba(239,68,68,.35),rgba(192,132,252,.3));font-weight:900}
+#sabClose{padding:8px 14px;min-width:44px;border-radius:9px}
+#sabQuick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 2px}
+#sabQuick button{font-size:.82rem;padding:10px 12px;border-radius:999px}
+#sabMsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.msg{max-width:88%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:rgba(52,211,153,.24);border:1px solid rgba(52,211,153,.45)}
+.msg.bot{align-self:flex-start;background:rgba(125,211,252,.15);border:1px solid rgba(125,211,252,.35)}
+#sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}#sabForm input{flex:1}
+@media (max-width:560px){table{min-width:0}th,td{white-space:normal;word-break:break-word}.wrap{padding:10px 9px 90px}.brand{font-size:.76rem}#heroCanvas{height:230px}.heroTxt{padding:4px 12px 16px}section.card,.dash{padding:13px}.kpis{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}canvas.chart{height:205px}}
+footer a,.heroTxt a{display:inline-block;padding:10px 4px;min-height:44px}
+label:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (forced-colors:active){h1,.res .v,.kpi .v{color:CanvasText;background:none;-webkit-text-fill-color:CanvasText}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="scrollProg" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<div class="wrap">
+<header class="topbar">
+ <div class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS<small data-ar="LAB 32 · هندسة النفط والمكامن" data-en="LAB 32 · Petroleum &amp; Reservoir Engineering">LAB 32 · هندسة النفط والمكامن</small></div>
+ <div class="langbtns" id="langGroup" role="group" aria-label="اللغة">
+  <button id="langAr" type="button" aria-pressed="true">العربية</button>
+  <button id="langEn" type="button" aria-pressed="false">English</button>
+ </div>
+</header>
+<div class="hero">
+ <canvas id="heroCanvas" aria-hidden="true"></canvas>
+ <div class="heroTxt">
+  <h1 data-ar="مختبر هندسة النفط والمكامن" data-en="Petroleum &amp; Reservoir Engineering Lab">مختبر هندسة النفط والمكامن</h1>
+  <p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية بوحدات حقلية: تدفق دارسي شعاعي ومؤشر إنتاجية وIPR فوغل، OOIP الحجمي وعامل الاستخلاص، منحنيات انحدار آربس بصيغ مغلقة، اختبار بئر هورنر، نفاذية نسبية كوري وكسر تدفق، وتحليل إنتاج CSV صارم بملاءمة انحدار أسي. النماذج المبسطة موسومة وحدودها موثقة — تعليمي فقط، لا تصميم آبار ولا تقييم احتياطي رسمي ولا سلامة." data-en="An interactive university lab with real field-unit calculations: radial Darcy flow, productivity index and Vogel IPR, volumetric OOIP &amp; recovery factor, Arps decline with closed forms, Horner well test, Corey relative permeability and fractional flow, and strict production CSV analysis with an exponential-decline fit. Simplified models are labelled with documented limits — educational only, not well design, official reserves assessment or safety.">مختبر جامعي تفاعلي بحسابات حقيقية بوحدات حقلية: تدفق دارسي شعاعي ومؤشر إنتاجية وIPR فوغل، OOIP الحجمي وعامل الاستخلاص، منحنيات انحدار آربس بصيغ مغلقة، اختبار بئر هورنر، نفاذية نسبية كوري وكسر تدفق، وتحليل إنتاج CSV صارم بملاءمة انحدار أسي. النماذج المبسطة موسومة وحدودها موثقة — تعليمي فقط، لا تصميم آبار ولا تقييم احتياطي رسمي ولا سلامة.</p>
+  <p class="credit"><span data-ar="المطور مرتضى" data-en="Developer Mortada">المطور مرتضى</span> / Developer: MURTAZA</p>
+  <p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+ </div>
+</div>
+<nav class="toc" id="tocNav" aria-label="الأقسام">
+ <a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+ <a href="#darcy" data-ar="١ دارسي وIPR" data-en="1 Darcy &amp; IPR">١ دارسي وIPR</a>
+ <a href="#ooip" data-ar="٢ OOIP الحجمي" data-en="2 Volumetric OOIP">٢ OOIP الحجمي</a>
+ <a href="#arps" data-ar="٣ انحدار آربس" data-en="3 Arps decline">٣ انحدار آربس</a>
+ <a href="#horner" data-ar="٤ هورنر" data-en="4 Horner">٤ هورنر</a>
+ <a href="#corey" data-ar="٥ كوري" data-en="5 Corey">٥ كوري</a>
+ <a href="#prodcsv" data-ar="٦ إنتاج CSV" data-en="6 Production CSV">٦ إنتاج CSV</a>
+ <a href="#refs" data-ar="المعادلات والحدود" data-en="Equations &amp; limits">المعادلات والحدود</a>
+</nav>
+<main id="main">
+<div class="dash" id="dashboard" aria-labelledby="dash-title">
+ <h2 id="dash-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><span data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</span></h2>
+ <p class="desc" data-ar="١٢ مؤشراً محسوباً لحظياً من مدخلات الأقسام الستة أدناه — غيّر أي قيمة وتتحدث اللوحة والرسوم فوراً." data-en="12 indicators computed live from the six sections below — change any value and the dashboard and charts update instantly.">١٢ مؤشراً محسوباً لحظياً من مدخلات الأقسام الستة أدناه — غيّر أي قيمة وتتحدث اللوحة والرسوم فوراً.</p>
+ <div class="kpis" id="kpis"></div>
+ <div class="btnRow">
+  <button id="expJson" type="button" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button>
+  <button id="expCsv" type="button" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+ </div>
+ <h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+ <ul class="log" id="eventLog" aria-live="polite"></ul>
+</div>
+<section class="card" id="darcy" aria-labelledby="darcy-title">
+<h2 id="darcy-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8c4 3 10 3 14 0M5 16c4-3 10-3 14 0M12 3l-3 4M12 3l3 4"/></svg></span><span data-ar="١ — تدفق دارسي الشعاعي والإنتاجية وIPR فوغل" data-en="1 — Radial Darcy flow, productivity &amp; Vogel IPR">١ — تدفق دارسي الشعاعي والإنتاجية وIPR فوغل</span></h2>
+<p class="desc" data-ar="تدفق شعاعي مستقر أحادي الطور بوحدات حقلية: معدل الإنتاج ومؤشر الإنتاجية J، ومنحنى أداء التدفق الداخل IPR: فوغل لمكمن مشبع، ومركّب قياسي (خطي J فوق pb + فوغل تحته) عند pr>pb — موسوم. النموذج مبسط وموسوم." data-en="Steady-state single-phase radial flow in field units: production rate and productivity index J, plus the inflow performance relationship (IPR): Vogel for a saturated reservoir, and the standard composite (linear J above pb + Vogel below it) when pr&gt;pb — labelled. Simplified, labelled model.">تدفق شعاعي مستقر أحادي الطور بوحدات حقلية: معدل الإنتاج ومؤشر الإنتاجية J، ومنحنى أداء التدفق الداخل IPR: فوغل لمكمن مشبع، ومركّب قياسي (خطي J فوق pb + فوغل تحته) عند pr>pb — موسوم. النموذج مبسط وموسوم.</p>
+<div class="eq">q = 0.00708·k·h·(pe−pwf) / (μ·Bo·(ln(re/rw)+S)) · J = q/(pe−pwf) · Vogel: q/qmax = 1 − 0.2(pwf/pr) − 0.8(pwf/pr)²</div>
+<div class="ctl"><div class="field"><label for="dK"><span data-ar="النفاذية k" data-en="Permeability k">النفاذية k</span> <span class="unit" data-ar="mD" data-en="mD">mD</span></label><input id="dK" type="number" value="100" step="any"></div><div class="field"><label for="dH"><span data-ar="سماكة الطبقة h" data-en="Net thickness h">سماكة الطبقة h</span> <span class="unit" data-ar="ft" data-en="ft">ft</span></label><input id="dH" type="number" value="50" step="any"></div><div class="field"><label for="dPe"><span data-ar="ضغط الحد pe" data-en="Boundary pressure pe">ضغط الحد pe</span> <span class="unit" data-ar="psi" data-en="psi">psi</span></label><input id="dPe" type="number" value="3000" step="any"></div><div class="field"><label for="dPwf"><span data-ar="ضغط قاع البئر pwf" data-en="Bottom-hole pressure pwf">ضغط قاع البئر pwf</span> <span class="unit" data-ar="psi" data-en="psi">psi</span></label><input id="dPwf" type="number" value="2500" step="any"></div><div class="field"><label for="dMu"><span data-ar="لزوجة النفط μ" data-en="Oil viscosity μ">لزوجة النفط μ</span> <span class="unit" data-ar="cP" data-en="cP">cP</span></label><input id="dMu" type="number" value="1" step="any"></div><div class="field"><label for="dBo"><span data-ar="معامل حجم النفط Bo" data-en="Oil formation volume factor Bo">معامل حجم النفط Bo</span> <span class="unit" data-ar="RB/STB" data-en="RB/STB">RB/STB</span></label><input id="dBo" type="number" value="1.2" step="any"></div><div class="field"><label for="dRe"><span data-ar="نصف قطر التصريف re" data-en="Drainage radius re">نصف قطر التصريف re</span> <span class="unit" data-ar="ft" data-en="ft">ft</span></label><input id="dRe" type="number" value="1000" step="any"></div><div class="field"><label for="dRw"><span data-ar="نصف قطر البئر rw" data-en="Wellbore radius rw">نصف قطر البئر rw</span> <span class="unit" data-ar="ft" data-en="ft">ft</span></label><input id="dRw" type="number" value="0.35" step="any"></div><div class="field"><label for="dS"><span data-ar="عامل السكين S" data-en="Skin factor S">عامل السكين S</span> <span class="unit" data-ar="" data-en=""></span></label><input id="dS" type="number" value="2" step="any"></div><div class="field"><label for="dPr"><span data-ar="متوسط ضغط المكمن pr (فوغل)" data-en="Average reservoir pressure pr (Vogel)">متوسط ضغط المكمن pr (فوغل)</span> <span class="unit" data-ar="psi" data-en="psi">psi</span></label><input id="dPr" type="number" value="2800" step="any"></div><div class="field"><label for="dPb"><span data-ar="ضغط الفقاعة pb" data-en="Bubble-point pressure pb">ضغط الفقاعة pb</span> <span class="unit" data-ar="psi" data-en="psi">psi</span></label><input id="dPb" type="number" value="2800" step="any"></div></div>
+
+<div class="warn" id="dWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="معدل الإنتاج q (دارسي)" data-en="Production rate q (Darcy)">معدل الإنتاج q (دارسي)</div><div class="v" id="rQ">—</div><div class="u" data-ar="STB/d" data-en="STB/d">STB/d</div></div><div class="res"><div class="k" data-ar="مؤشر الإنتاجية J" data-en="Productivity index J">مؤشر الإنتاجية J</div><div class="v" id="rJ">—</div><div class="u" data-ar="STB/d/psi" data-en="STB/d/psi">STB/d/psi</div></div><div class="res"><div class="k" data-ar="السحب Δp = pe−pwf" data-en="Drawdown Δp = pe−pwf">السحب Δp = pe−pwf</div><div class="v" id="rDp">—</div><div class="u" data-ar="psi" data-en="psi">psi</div></div><div class="res"><div class="k" data-ar="ln(re/rw)+S" data-en="ln(re/rw)+S">ln(re/rw)+S</div><div class="v" id="rDenom">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="qmax فوغل (عند pwf=0)" data-en="Vogel qmax (at pwf=0)">qmax فوغل (عند pwf=0)</div><div class="v" id="rQmax">—</div><div class="u" data-ar="STB/d" data-en="STB/d">STB/d</div></div><div class="res"><div class="k" data-ar="q فوغل عند pwf الحالي" data-en="Vogel q at current pwf">q فوغل عند pwf الحالي</div><div class="v" id="rQv">—</div><div class="u" data-ar="STB/d" data-en="STB/d">STB/d</div></div><div class="res"><div class="k" data-ar="q/qmax (فوغل)" data-en="q/qmax (Vogel)">q/qmax (فوغل)</div><div class="v" id="rQratio">—</div><div class="u" data-ar="" data-en=""></div></div></div>
+<canvas class="chart" id="chartDarcy"></canvas>
+<p class="note" data-ar="حدود النموذج: دارسي هنا تدفق شعاعي مستقر أحادي الطور متجانس بلا جاذبية ولا تدفق غير دارسي، وثابت 0.00708 لوحدات حقلية (k mD، h ft، p psi، μ cP، q STB/d). فوغل علاقة تجريبية لمكمن مشبع (pr≤pb) وتحت ضغط الفقاعة؛ qmax مشتق هنا من J بافتراض ميل IPR عند pwf=pr يساوي J فيعطي qmax=J·pr/1.8 (اشتقاق موسوم). عند pr>pb يُستخدم IPR المركّب القياسي الموسوم: خطي q=J(pr−pwf) عند pwf≥pb، وتحت pb: q=J(pr−pb)+(J·pb/1.8)·[1−0.2(pwf/pb)−0.8(pwf/pb)²] فيكون qmax=J(pr−pb)+J·pb/1.8. عند pwf≥pr لا ينطبق IPR. تعليمي فقط — لا تصميم آبار." data-en="Model limits: Darcy here is steady-state, single-phase, homogeneous radial flow with no gravity or non-Darcy flow; 0.00708 is the field-unit constant (k mD, h ft, p psi, μ cP, q STB/d). Vogel is an empirical saturated-reservoir (pr≤pb) relation below bubble point; qmax is derived here from J by matching the IPR slope at pwf=pr to J, giving qmax=J·pr/1.8 (labelled derivation). When pr&gt;pb the labelled standard composite IPR is used: linear q=J(pr−pwf) at pwf≥pb, and below pb q=J(pr−pb)+(J·pb/1.8)·[1−0.2(pwf/pb)−0.8(pwf/pb)²], so qmax=J(pr−pb)+J·pb/1.8. At pwf≥pr the IPR does not apply. Educational only — not well design.">حدود النموذج: دارسي هنا تدفق شعاعي مستقر أحادي الطور متجانس بلا جاذبية ولا تدفق غير دارسي، وثابت 0.00708 لوحدات حقلية (k mD، h ft، p psi، μ cP، q STB/d). فوغل علاقة تجريبية لمكمن مشبع (pr≤pb) وتحت ضغط الفقاعة؛ qmax مشتق هنا من J بافتراض ميل IPR عند pwf=pr يساوي J فيعطي qmax=J·pr/1.8 (اشتقاق موسوم). عند pr>pb يُستخدم IPR المركّب القياسي الموسوم: خطي q=J(pr−pwf) عند pwf≥pb، وتحت pb: q=J(pr−pb)+(J·pb/1.8)·[1−0.2(pwf/pb)−0.8(pwf/pb)²] فيكون qmax=J(pr−pb)+J·pb/1.8. عند pwf≥pr لا ينطبق IPR. تعليمي فقط — لا تصميم آبار.</p>
+</section><section class="card" id="ooip" aria-labelledby="ooip-title">
+<h2 id="ooip-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 20V10l8-5 8 5v10M4 14h16M9 20v-4h6v4"/></svg></span><span data-ar="٢ — OOIP الحجمي وعامل الاستخلاص" data-en="2 — Volumetric OOIP &amp; recovery factor">٢ — OOIP الحجمي وعامل الاستخلاص</span></h2>
+<p class="desc" data-ar="نفط أصلي في المكان OOIP بالطريقة الحجمية، وعامل استخلاص حالي من إنتاج تراكمي مدخل، وإنتاج متبقٍّ حتى عامل استخلاص مستهدف. نموذج مبسط موسوم بلا تدفق مائي ولا غطاء غازي." data-en="Original oil in place (OOIP) by the volumetric method, current recovery factor from entered cumulative production, and remaining production to a target recovery factor. Labelled simplified model: no water influx, no gas cap.">نفط أصلي في المكان OOIP بالطريقة الحجمية، وعامل استخلاص حالي من إنتاج تراكمي مدخل، وإنتاج متبقٍّ حتى عامل استخلاص مستهدف. نموذج مبسط موسوم بلا تدفق مائي ولا غطاء غازي.</p>
+<div class="eq">OOIP = 7758·A·h·φ·(1−Swc)/Boi · RF = Np/OOIP · remaining = RFtarget·OOIP − Np</div>
+<div class="ctl"><div class="field"><label for="oA"><span data-ar="المساحة A" data-en="Area A">المساحة A</span> <span class="unit" data-ar="acre" data-en="acre">acre</span></label><input id="oA" type="number" value="640" step="any"></div><div class="field"><label for="oH"><span data-ar="السماكة الصافية h" data-en="Net thickness h">السماكة الصافية h</span> <span class="unit" data-ar="ft" data-en="ft">ft</span></label><input id="oH" type="number" value="50" step="any"></div><div class="field"><label for="oPhi"><span data-ar="المسامية φ" data-en="Porosity φ">المسامية φ</span> <span class="unit" data-ar="كسر" data-en="fraction">كسر</span></label><input id="oPhi" type="number" value="0.2" step="any"></div><div class="field"><label for="oSwc"><span data-ar="تشبع ماء أولي Swc" data-en="Initial water saturation Swc">تشبع ماء أولي Swc</span> <span class="unit" data-ar="كسر" data-en="fraction">كسر</span></label><input id="oSwc" type="number" value="0.25" step="any"></div><div class="field"><label for="oBoi"><span data-ar="Boi أولي" data-en="Initial Boi">Boi أولي</span> <span class="unit" data-ar="RB/STB" data-en="RB/STB">RB/STB</span></label><input id="oBoi" type="number" value="1.25" step="any"></div><div class="field"><label for="oNp"><span data-ar="إنتاج تراكمي Np" data-en="Cumulative production Np">إنتاج تراكمي Np</span> <span class="unit" data-ar="STB" data-en="STB">STB</span></label><input id="oNp" type="number" value="5000000" step="any"></div><div class="field"><label for="oRfT"><span data-ar="عامل استخلاص مستهدف" data-en="Target recovery factor">عامل استخلاص مستهدف</span> <span class="unit" data-ar="%" data-en="%">%</span></label><input id="oRfT" type="number" value="35" step="any"></div></div>
+
+<div class="warn" id="oWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="OOIP" data-en="OOIP">OOIP</div><div class="v" id="rOoip">—</div><div class="u" data-ar="STB" data-en="STB">STB</div></div><div class="res"><div class="k" data-ar="OOIP" data-en="OOIP">OOIP</div><div class="v" id="rOoipM">—</div><div class="u" data-ar="MMSTB" data-en="MMSTB">MMSTB</div></div><div class="res"><div class="k" data-ar="حجم المسام الكلي" data-en="Total pore volume">حجم المسام الكلي</div><div class="v" id="rPv">—</div><div class="u" data-ar="RB" data-en="RB">RB</div></div><div class="res"><div class="k" data-ar="حجم مسام الهيدروكربون" data-en="Hydrocarbon pore volume">حجم مسام الهيدروكربون</div><div class="v" id="rHcpv">—</div><div class="u" data-ar="RB" data-en="RB">RB</div></div><div class="res"><div class="k" data-ar="عامل الاستخلاص الحالي" data-en="Current recovery factor">عامل الاستخلاص الحالي</div><div class="v" id="rRf">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="EUR عند الهدف" data-en="EUR at target RF">EUR عند الهدف</div><div class="v" id="rEurT">—</div><div class="u" data-ar="STB" data-en="STB">STB</div></div><div class="res"><div class="k" data-ar="إنتاج متبقٍّ حتى الهدف" data-en="Remaining to target">إنتاج متبقٍّ حتى الهدف</div><div class="v" id="rRem">—</div><div class="u" data-ar="STB" data-en="STB">STB</div></div></div>
+<canvas class="chart" id="chartOoip"></canvas>
+<p class="note" data-ar="حدود النموذج: طريقة حجمية مبسطة موسومة — 7758 برميل/فدان-قدم، مسامية وتشبع وسماكة ثابتة، بلا تدفق مائي (water influx) ولا غطاء غازي ولا تمدد صخر/ماء، ولا عدم يقين — ليست موازنة مادة. ليست تقييم احتياطي رسمياً ولا تصنيف موارد (SPE-PRMS)؛ القيم الافتراضية مثال تعليمي لا بيانات حقل حقيقي." data-en="Model limits: labelled simplified volumetric method — 7758 bbl/acre-ft, constant porosity/saturation/thickness, no water influx, no gas cap, no rock/water expansion, and no uncertainty — this is not a material balance. This is not an official reserves assessment or resource classification (SPE-PRMS); defaults are an educational example, not real field data.">حدود النموذج: طريقة حجمية مبسطة موسومة — 7758 برميل/فدان-قدم، مسامية وتشبع وسماكة ثابتة، بلا تدفق مائي (water influx) ولا غطاء غازي ولا تمدد صخر/ماء، ولا عدم يقين — ليست موازنة مادة. ليست تقييم احتياطي رسمياً ولا تصنيف موارد (SPE-PRMS)؛ القيم الافتراضية مثال تعليمي لا بيانات حقل حقيقي.</p>
+</section><section class="card" id="arps" aria-labelledby="arps-title">
+<h2 id="arps-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M5 6c5 1 8 4 10 9M5 18c6-1 10-3 13-7"/></svg></span><span data-ar="٣ — منحنيات انحدار آربس Arps" data-en="3 — Arps decline curves">٣ — منحنيات انحدار آربس Arps</span></h2>
+<p class="desc" data-ar="انحدار أسي وقطعي وتوافقي: المعدل q(t) والإنتاج التراكمي Np بصيغ مغلقة دقيقة لكل نوع، وزمن الوصول للمعدل الاقتصادي وEUR حتى ذلك المعدل." data-en="Exponential, hyperbolic and harmonic decline: rate q(t) and cumulative Np from exact closed forms for each type, time to the economic limit rate, and EUR to that rate.">انحدار أسي وقطعي وتوافقي: المعدل q(t) والإنتاج التراكمي Np بصيغ مغلقة دقيقة لكل نوع، وزمن الوصول للمعدل الاقتصادي وEUR حتى ذلك المعدل.</p>
+<div class="eq" data-ar="q = qi/(1+b·Di·t)^(1/b) · Np = qi/((1−b)·Di)·[1−(1+b·Di·t)^((b−1)/b)] · الشهر = 30.4375 يوم (موسوم)" data-en="q = qi/(1+b·Di·t)^(1/b) · Np = qi/((1−b)·Di)·[1−(1+b·Di·t)^((b−1)/b)] · 1 month = 30.4375 days (labelled)">q = qi/(1+b·Di·t)^(1/b) · Np = qi/((1−b)·Di)·[1−(1+b·Di·t)^((b−1)/b)] · الشهر = 30.4375 يوم (موسوم)</div>
+<div class="ctl"><div class="field"><label for="aQi"><span data-ar="المعدل الأولي qi" data-en="Initial rate qi">المعدل الأولي qi</span> <span class="unit" data-ar="STB/d" data-en="STB/d">STB/d</span></label><input id="aQi" type="number" value="1000" step="any"></div><div class="field"><label for="aDi"><span data-ar="معدل الانحدار الأولي Di" data-en="Initial decline rate Di">معدل الانحدار الأولي Di</span> <span class="unit" data-ar="/شهر" data-en="/month">/شهر</span></label><input id="aDi" type="number" value="0.08" step="any"></div><div class="field"><label for="aB"><span data-ar="الأس b (قطعي)" data-en="Exponent b (hyperbolic)">الأس b (قطعي)</span> <span class="unit" data-ar="" data-en=""></span></label><input id="aB" type="number" value="0.5" step="any"></div><div class="field"><label for="aQe"><span data-ar="المعدل الاقتصادي qe" data-en="Economic limit rate qe">المعدل الاقتصادي qe</span> <span class="unit" data-ar="STB/d" data-en="STB/d">STB/d</span></label><input id="aQe" type="number" value="50" step="any"></div><div class="field"><label for="aT"><span data-ar="أفق التقييم t" data-en="Evaluation horizon t">أفق التقييم t</span> <span class="unit" data-ar="شهر" data-en="months">شهر</span></label><input id="aT" type="number" value="60" step="any"></div></div>
+<div class="ctl"><div class="field"><label for="aType"><span data-ar="نوع الانحدار" data-en="Decline type">نوع الانحدار</span></label><select id="aType"><option value="exp" data-ar="أسي (b=0)" data-en="Exponential (b=0)">أسي (b=0)</option><option value="hyp" selected data-ar="قطعي (0&lt;b)" data-en="Hyperbolic (0&lt;b)">قطعي (0&lt;b)</option><option value="harm" data-ar="توافقي (b=1)" data-en="Harmonic (b=1)">توافقي (b=1)</option></select></div></div>
+<div class="warn" id="aWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="q عند t" data-en="q at t">q عند t</div><div class="v" id="rAqT">—</div><div class="u" data-ar="STB/d" data-en="STB/d">STB/d</div></div><div class="res"><div class="k" data-ar="Np حتى t" data-en="Np to t">Np حتى t</div><div class="v" id="rANpT">—</div><div class="u" data-ar="STB" data-en="STB">STB</div></div><div class="res"><div class="k" data-ar="زمن الوصول إلى qe" data-en="Time to qe">زمن الوصول إلى qe</div><div class="v" id="rATe">—</div><div class="u" data-ar="شهر" data-en="months">شهر</div></div><div class="res"><div class="k" data-ar="EUR حتى qe" data-en="EUR to qe">EUR حتى qe</div><div class="v" id="rAEur">—</div><div class="u" data-ar="STB" data-en="STB">STB</div></div><div class="res"><div class="k" data-ar="معدل الانحدار D(t)" data-en="Decline rate D(t)">معدل الانحدار D(t)</div><div class="v" id="rADt">—</div><div class="u" data-ar="/شهر" data-en="/month">/شهر</div></div><div class="res"><div class="k" data-ar="النوع المستخدم" data-en="Type in use">النوع المستخدم</div><div class="v" id="rAType">—</div><div class="u" data-ar="" data-en=""></div></div></div>
+<canvas class="chart" id="chartArps"></canvas>
+<p class="note" data-ar="حدود النموذج: آربس تجريبي يفترض انحداراً مستقراً بلا تغيّر تشغيل أو حدود ضغط أو تداخل آبار؛ b&gt;1 قد يبالغ في EUR طويل الأجل. Np بالتكامل المغلق الدقيق مضروباً في 30.4375 يوم/شهر (موسوم). EUR هنا حتى qe فقط، لا قيمة اقتصادية ولا احتياطي مثبت. الرسم بمحورين موسومين: q يساراً وNp يميناً (STB) — لا تطبيع خفي." data-en="Model limits: Arps is empirical and assumes stable decline with no operating changes, pressure boundaries or well interference; b&gt;1 can overstate long-term EUR. Np uses the exact closed-form integral times 30.4375 days/month (labelled). EUR here is to qe only — not an economic value or proved reserves. The chart uses two labelled axes: q on the left and Np on the right (STB) — no hidden normalisation.">حدود النموذج: آربس تجريبي يفترض انحداراً مستقراً بلا تغيّر تشغيل أو حدود ضغط أو تداخل آبار؛ b&gt;1 قد يبالغ في EUR طويل الأجل. Np بالتكامل المغلق الدقيق مضروباً في 30.4375 يوم/شهر (موسوم). EUR هنا حتى qe فقط، لا قيمة اقتصادية ولا احتياطي مثبت. الرسم بمحورين موسومين: q يساراً وNp يميناً (STB) — لا تطبيع خفي.</p>
+</section><section class="card" id="horner" aria-labelledby="horner-title">
+<h2 id="horner-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M6 16l4-6 4 2 4-7M18 5v4h-4"/></svg></span><span data-ar="٤ — اختبار بئر هورنر Horner" data-en="4 — Horner well test">٤ — اختبار بئر هورنر Horner</span></h2>
+<p class="desc" data-ar="تحليل بناء ضغط هورنر: نفاذية k من الميل، عامل سكين، ضغط مستقرأ p* تقريبي موسوم، ونصف قطر تحقيق تقريبي موسوم بمعامله." data-en="Horner pressure-buildup analysis: permeability k from the slope, skin factor, labelled approximate extrapolated pressure p*, and labelled approximate radius of investigation with its coefficient stated.">تحليل بناء ضغط هورنر: نفاذية k من الميل، عامل سكين، ضغط مستقرأ p* تقريبي موسوم، ونصف قطر تحقيق تقريبي موسوم بمعامله.</p>
+<div class="eq">k = 162.6·q·Bo·μ/(m·h) · S = 1.151[(p1hr−pwf)/m − log10(k/(φ·μ·ct·rw²)) + 3.23] · ri ≈ 0.0325·√(k·tp/(φ·μ·ct))</div>
+<div class="ctl"><div class="field"><label for="hM"><span data-ar="ميل هورنر m" data-en="Horner slope m">ميل هورنر m</span> <span class="unit" data-ar="psi/cycle" data-en="psi/cycle">psi/cycle</span></label><input id="hM" type="number" value="50" step="any"></div><div class="field"><label for="hP1"><span data-ar="p1hr (عند Δt=1h)" data-en="p1hr (at Δt=1h)">p1hr (عند Δt=1h)</span> <span class="unit" data-ar="psi" data-en="psi">psi</span></label><input id="hP1" type="number" value="2800" step="any"></div><div class="field"><label for="hPwf"><span data-ar="pwf قبل الإغلاق" data-en="pwf before shut-in">pwf قبل الإغلاق</span> <span class="unit" data-ar="psi" data-en="psi">psi</span></label><input id="hPwf" type="number" value="2500" step="any"></div><div class="field"><label for="hTp"><span data-ar="زمن الإنتاج tp" data-en="Producing time tp">زمن الإنتاج tp</span> <span class="unit" data-ar="ساعة" data-en="hr">ساعة</span></label><input id="hTp" type="number" value="100" step="any"></div><div class="field"><label for="hPhi"><span data-ar="المسامية φ" data-en="Porosity φ">المسامية φ</span> <span class="unit" data-ar="كسر" data-en="fraction">كسر</span></label><input id="hPhi" type="number" value="0.2" step="any"></div><div class="field"><label for="hMu"><span data-ar="اللزوجة μ" data-en="Viscosity μ">اللزوجة μ</span> <span class="unit" data-ar="cP" data-en="cP">cP</span></label><input id="hMu" type="number" value="1" step="any"></div><div class="field"><label for="hCt"><span data-ar="الانضغاطية الكلية ct" data-en="Total compressibility ct">الانضغاطية الكلية ct</span> <span class="unit" data-ar="/psi" data-en="/psi">/psi</span></label><input id="hCt" type="number" value="1e-05" step="any"></div><div class="field"><label for="hRw"><span data-ar="نصف قطر البئر rw" data-en="Wellbore radius rw">نصف قطر البئر rw</span> <span class="unit" data-ar="ft" data-en="ft">ft</span></label><input id="hRw" type="number" value="0.35" step="any"></div><div class="field"><label for="hH"><span data-ar="السماكة h" data-en="Thickness h">السماكة h</span> <span class="unit" data-ar="ft" data-en="ft">ft</span></label><input id="hH" type="number" value="50" step="any"></div><div class="field"><label for="hQ"><span data-ar="معدل قبل الإغلاق q" data-en="Rate before shut-in q">معدل قبل الإغلاق q</span> <span class="unit" data-ar="STB/d" data-en="STB/d">STB/d</span></label><input id="hQ" type="number" value="1000" step="any"></div><div class="field"><label for="hBo"><span data-ar="Bo" data-en="Bo">Bo</span> <span class="unit" data-ar="RB/STB" data-en="RB/STB">RB/STB</span></label><input id="hBo" type="number" value="1.2" step="any"></div></div>
+
+<div class="warn" id="hWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="النفاذية k" data-en="Permeability k">النفاذية k</div><div class="v" id="rHk">—</div><div class="u" data-ar="mD" data-en="mD">mD</div></div><div class="res"><div class="k" data-ar="عامل السكين S" data-en="Skin factor S">عامل السكين S</div><div class="v" id="rHSkin">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="p* تقريبي (موسوم)" data-en="p* approx. (labelled)">p* تقريبي (موسوم)</div><div class="v" id="rHpStar">—</div><div class="u" data-ar="psi" data-en="psi">psi</div></div><div class="res"><div class="k" data-ar="نصف قطر التحقيق ri تقريبي (موسوم)" data-en="Radius of investigation ri approx. (labelled)">نصف قطر التحقيق ri تقريبي (موسوم)</div><div class="v" id="rHRi">—</div><div class="u" data-ar="ft" data-en="ft">ft</div></div><div class="res"><div class="k" data-ar="هبوط ضغط السكين Δp_skin" data-en="Skin pressure drop Δp_skin">هبوط ضغط السكين Δp_skin</div><div class="v" id="rHDpSkin">—</div><div class="u" data-ar="psi" data-en="psi">psi</div></div><div class="res"><div class="k" data-ar="كفاءة تدفق تقريبية (موسومة)" data-en="Flow efficiency approx. (labelled)">كفاءة تدفق تقريبية (موسومة)</div><div class="v" id="rHFe">—</div><div class="u" data-ar="" data-en=""></div></div></div>
+<canvas class="chart" id="chartHorner"></canvas>
+<p class="note" data-ar="حدود النموذج: هورنر يفترض تدفقاً شعاعياً لانهائي المفعول ومعدلاً ثابتاً قبل الإغلاق وبلا تأثيرات تخزين بئر أو حدود؛ p* = p1hr + m·log10(tp+1) استقراء تقريبي موسوم لا ضغط مكمن مؤكد؛ ri بمعامل 0.0325 (ft، tp بالساعة) تقريب موسوم يختلف تعريفه بين المراجع؛ Δp_skin=0.8686·m·S وكفاءة التدفق تقريبية. تعليمي فقط — لا تفسير اختبار رسمي ولا سلامة آبار." data-en="Model limits: Horner assumes infinite-acting radial flow, constant rate before shut-in, and no wellbore-storage or boundary effects; p* = p1hr + m·log10(tp+1) is a labelled approximate extrapolation, not a confirmed reservoir pressure; ri with coefficient 0.0325 (ft, tp in hours) is a labelled approximation whose definition varies by reference; Δp_skin=0.8686·m·S and flow efficiency are approximate. Educational only — not official test interpretation or well safety.">حدود النموذج: هورنر يفترض تدفقاً شعاعياً لانهائي المفعول ومعدلاً ثابتاً قبل الإغلاق وبلا تأثيرات تخزين بئر أو حدود؛ p* = p1hr + m·log10(tp+1) استقراء تقريبي موسوم لا ضغط مكمن مؤكد؛ ri بمعامل 0.0325 (ft، tp بالساعة) تقريب موسوم يختلف تعريفه بين المراجع؛ Δp_skin=0.8686·m·S وكفاءة التدفق تقريبية. تعليمي فقط — لا تفسير اختبار رسمي ولا سلامة آبار.</p>
+</section><section class="card" id="corey" aria-labelledby="corey-title">
+<h2 id="corey-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M5 17c4-1 7-5 9-11M19 17c-4-1-7-5-9-11M6 8h12"/></svg></span><span data-ar="٥ — نفاذية نسبية كوري Corey وكسر التدفق" data-en="5 — Corey relative permeability &amp; fractional flow">٥ — نفاذية نسبية كوري Corey وكسر التدفق</span></h2>
+<p class="desc" data-ar="منحنيات كوري للنفط والماء وكسر تدفق الماء fw بلا جاذبية ولا ضغط شعري، مع نقطة تساوي krw=kro ونسبة حركة طرفية." data-en="Corey oil/water curves and water fractional flow fw with no gravity or capillary pressure, plus the krw=kro crossover and endpoint mobility ratio.">منحنيات كوري للنفط والماء وكسر تدفق الماء fw بلا جاذبية ولا ضغط شعري، مع نقطة تساوي krw=kro ونسبة حركة طرفية.</p>
+<div class="eq">Swn = (Sw−Swc)/(1−Swc−Sor) · krw = krw0·Swn^nw · kro = kro0·(1−Swn)^no · fw = 1/(1+(kro·μw)/(krw·μo))</div>
+<div class="ctl"><div class="field"><label for="cSwc"><span data-ar="Swc" data-en="Swc">Swc</span> <span class="unit" data-ar="كسر" data-en="fraction">كسر</span></label><input id="cSwc" type="number" value="0.2" step="any"></div><div class="field"><label for="cSor"><span data-ar="Sor" data-en="Sor">Sor</span> <span class="unit" data-ar="كسر" data-en="fraction">كسر</span></label><input id="cSor" type="number" value="0.25" step="any"></div><div class="field"><label for="cKrw0"><span data-ar="krw0 طرفي" data-en="Endpoint krw0">krw0 طرفي</span> <span class="unit" data-ar="" data-en=""></span></label><input id="cKrw0" type="number" value="0.3" step="any"></div><div class="field"><label for="cKro0"><span data-ar="kro0 طرفي" data-en="Endpoint kro0">kro0 طرفي</span> <span class="unit" data-ar="" data-en=""></span></label><input id="cKro0" type="number" value="0.9" step="any"></div><div class="field"><label for="cNw"><span data-ar="أس الماء nw" data-en="Water exponent nw">أس الماء nw</span> <span class="unit" data-ar="" data-en=""></span></label><input id="cNw" type="number" value="2" step="any"></div><div class="field"><label for="cNo"><span data-ar="أس النفط no" data-en="Oil exponent no">أس النفط no</span> <span class="unit" data-ar="" data-en=""></span></label><input id="cNo" type="number" value="2" step="any"></div><div class="field"><label for="cMuw"><span data-ar="لزوجة الماء μw" data-en="Water viscosity μw">لزوجة الماء μw</span> <span class="unit" data-ar="cP" data-en="cP">cP</span></label><input id="cMuw" type="number" value="0.5" step="any"></div><div class="field"><label for="cMuo"><span data-ar="لزوجة النفط μo" data-en="Oil viscosity μo">لزوجة النفط μo</span> <span class="unit" data-ar="cP" data-en="cP">cP</span></label><input id="cMuo" type="number" value="2" step="any"></div><div class="field"><label for="cSw"><span data-ar="تشبع تقييم Sw" data-en="Evaluation saturation Sw">تشبع تقييم Sw</span> <span class="unit" data-ar="كسر" data-en="fraction">كسر</span></label><input id="cSw" type="number" value="0.5" step="any"></div></div>
+
+<div class="warn" id="cWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="Swn معياري" data-en="Normalised Swn">Swn معياري</div><div class="v" id="rCSwn">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="krw عند Sw" data-en="krw at Sw">krw عند Sw</div><div class="v" id="rCKrw">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="kro عند Sw" data-en="kro at Sw">kro عند Sw</div><div class="v" id="rCKro">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="كسر تدفق الماء fw" data-en="Water fractional flow fw">كسر تدفق الماء fw</div><div class="v" id="rCFw">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="كسر تدفق النفط fo" data-en="Oil fractional flow fo">كسر تدفق النفط fo</div><div class="v" id="rCFo">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="نقطة التساوي Sw (krw=kro)" data-en="Crossover Sw (krw=kro)">نقطة التساوي Sw (krw=kro)</div><div class="v" id="rCCross">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="نسبة حركة طرفية M" data-en="Endpoint mobility ratio M">نسبة حركة طرفية M</div><div class="v" id="rCM">—</div><div class="u" data-ar="" data-en=""></div></div></div>
+<canvas class="chart" id="chartCorey"></canvas>
+<p class="note" data-ar="حدود النموذج: كوري ملاءمة تجريبية بأسّين ثابتين؛ fw هنا بلا جاذبية ولا ضغط شعري ولا انضغاطية (باكلاي-ليفيريت مبسط موسوم)، فلا يتنبأ باختراق ماء حقيقي في مكمن طبقي أو متشقق. نقطة التساوي حل عددي بالتنصيف داخل [Swc, 1−Sor]." data-en="Model limits: Corey is an empirical two-exponent fit; fw here excludes gravity, capillary pressure and compressibility (labelled simplified Buckley–Leverett), so it does not predict real water breakthrough in layered or fractured reservoirs. Crossover is solved numerically by bisection on [Swc, 1−Sor].">حدود النموذج: كوري ملاءمة تجريبية بأسّين ثابتين؛ fw هنا بلا جاذبية ولا ضغط شعري ولا انضغاطية (باكلاي-ليفيريت مبسط موسوم)، فلا يتنبأ باختراق ماء حقيقي في مكمن طبقي أو متشقق. نقطة التساوي حل عددي بالتنصيف داخل [Swc, 1−Sor].</p>
+</section><section class="card" id="prodcsv" aria-labelledby="prodcsv-title">
+<h2 id="prodcsv-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M6 7l4 3 3-2 5 6M6 17h12"/></svg></span><span data-ar="٦ — تحليل إنتاج CSV صارم وملاءمة انحدار أسي" data-en="6 — Strict production CSV &amp; exponential-decline fit">٦ — تحليل إنتاج CSV صارم وملاءمة انحدار أسي</span></h2>
+<p class="desc" data-ar="تحقق صارم من month,rate ثم ملاءمة انحدار أسي بانحدار ln q على الزمن: Di وqi وR² وتوقع 12 شهراً وEUR متبقٍّ حتى qe. العيّنة الافتراضية اصطناعية موسومة." data-en="Strict month,rate validation, then an exponential-decline fit by regressing ln q on time: Di, qi, R², a 12-month forecast and remaining EUR to qe. The default sample is labelled synthetic.">تحقق صارم من month,rate ثم ملاءمة انحدار أسي بانحدار ln q على الزمن: Di وqi وR² وتوقع 12 شهراً وEUR متبقٍّ حتى qe. العيّنة الافتراضية اصطناعية موسومة.</p>
+<div class="eq" data-ar="ln q = ln qi − Di·t · EUR المتبقي = (qnow − qe)/Di × 30.4375 (موسوم)" data-en="ln q = ln qi − Di·t · remaining EUR = (qnow − qe)/Di × 30.4375 (labelled)">ln q = ln qi − Di·t · EUR المتبقي = (qnow − qe)/Di × 30.4375 (موسوم)</div>
+<div class="ctl"></div>
+<div class="btnRow"><button id="csvSample" type="button" data-ar="تحميل عيّنة اصطناعية موسومة" data-en="Load labelled synthetic sample">تحميل عيّنة اصطناعية موسومة</button>
+<label class="btn" style="display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;background:rgba(125,211,252,.15)"><span data-ar="استيراد ملف CSV" data-en="Import CSV file">استيراد ملف CSV</span><input id="csvFile" class="visually-hidden" type="file" accept=".csv,text/csv" aria-label="استيراد ملف CSV"></label></div>
+<div class="field"><label for="csvText"><span data-ar="بيانات CSV (month,rate)" data-en="CSV data (month,rate)">بيانات CSV (month,rate)</span></label><textarea id="csvText" spellcheck="false" placeholder="month,rate&#10;1,1200&#10;2,1130&#10;3,1064"></textarea></div>
+<div class="ctl"><div class="field"><label for="fQe"><span data-ar="المعدل الاقتصادي qe" data-en="Economic limit rate qe">المعدل الاقتصادي qe</span> <span class="unit" data-ar="STB/d" data-en="STB/d">STB/d</span></label><input id="fQe" type="number" value="50" step="any"></div></div>
+<div class="warn" id="fWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="صفوف صالحة" data-en="Valid rows">صفوف صالحة</div><div class="v" id="rCsvN">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="Di ملائم" data-en="Fitted Di">Di ملائم</div><div class="v" id="rCsvDi">—</div><div class="u" data-ar="/شهر" data-en="/month">/شهر</div></div><div class="res"><div class="k" data-ar="qi ملائم (أول شهر)" data-en="Fitted qi (first month)">qi ملائم (أول شهر)</div><div class="v" id="rCsvQi">—</div><div class="u" data-ar="STB/d" data-en="STB/d">STB/d</div></div><div class="res"><div class="k" data-ar="R² (على ln q)" data-en="R² (on ln q)">R² (على ln q)</div><div class="v" id="rCsvR2">—</div><div class="u" data-ar="" data-en=""></div></div><div class="res"><div class="k" data-ar="توقع الشهر التالي" data-en="Next-month forecast">توقع الشهر التالي</div><div class="v" id="rCsvNext">—</div><div class="u" data-ar="STB/d" data-en="STB/d">STB/d</div></div><div class="res"><div class="k" data-ar="EUR متبقٍّ حتى qe" data-en="Remaining EUR to qe">EUR متبقٍّ حتى qe</div><div class="v" id="rCsvEur">—</div><div class="u" data-ar="STB" data-en="STB">STB</div></div><div class="res"><div class="k" data-ar="تراكمي تاريخي تقريبي (موسوم)" data-en="Historical cumulative approx. (labelled)">تراكمي تاريخي تقريبي (موسوم)</div><div class="v" id="rCsvCum">—</div><div class="u" data-ar="STB" data-en="STB">STB</div></div></div>
+<canvas class="chart" id="chartCsv"></canvas>
+<div class="tblWrap"><table id="fcTable"></table></div>
+<p class="note" data-ar="حدود النموذج: تحقق صارم — ترويسة month,rate فقط (تُقبل مسافات حول الفاصلة)، أشهر صحيحة متتالية بفارق 1 بلا فجوات أو تكرار، معدلات موجبة منتهية، 5–5000 صف، بلا أعمدة إضافية أو NaN/Infinity أو نصوص. الملاءمة أسيّة فقط على ln q (تُرجّح المعدلات الصغيرة)؛ EUR المتبقي من المعدل الملائم الحالي حتى qe ×30.4375 يوم/شهر؛ التراكمي التاريخي مجموع المعدلات ×30.4375 تقريب مستطيلي موسوم. العيّنة اصطناعية موسومة؛ البيانات تبقى على جهازك." data-en="Model limits: strict validation — month,rate header only (spaces around the comma accepted), consecutive integer months (step 1, no gaps or duplicates), positive finite rates, 5–5000 rows, no extra columns, NaN/Infinity or text. The fit is exponential only on ln q (weights small rates); remaining EUR runs from the fitted current rate to qe ×30.4375 days/month; historical cumulative is sum of rates ×30.4375, a labelled rectangle approximation. The sample is labelled synthetic; data stays on your device.">حدود النموذج: تحقق صارم — ترويسة month,rate فقط (تُقبل مسافات حول الفاصلة)، أشهر صحيحة متتالية بفارق 1 بلا فجوات أو تكرار، معدلات موجبة منتهية، 5–5000 صف، بلا أعمدة إضافية أو NaN/Infinity أو نصوص. الملاءمة أسيّة فقط على ln q (تُرجّح المعدلات الصغيرة)؛ EUR المتبقي من المعدل الملائم الحالي حتى qe ×30.4375 يوم/شهر؛ التراكمي التاريخي مجموع المعدلات ×30.4375 تقريب مستطيلي موسوم. العيّنة اصطناعية موسومة؛ البيانات تبقى على جهازك.</p>
+</section><section class="card" id="refs" aria-labelledby="refs-title">
+<h2 id="refs-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h13v16H5zM9 8h6M9 12h6M9 16h4"/></svg></span><span data-ar="المعادلات والمراجع وحدود النموذج" data-en="Equations, references &amp; model limits">المعادلات والمراجع وحدود النموذج</span></h2>
+<div class="eq">Darcy radial · Vogel IPR (1968) · OOIP volumetric · Arps (1945) · Horner (1951) · Corey (1954)</div>
+<p class="desc" data-ar="مراجع تعليمية: Craft &amp; Hawkins, Applied Petroleum Reservoir Engineering؛ Dake, Fundamentals of Reservoir Engineering؛ Arps (1945) تحليل منحنيات الانحدار؛ Vogel (1968) أداء تدفق آبار النفط والغاز الذائب؛ Horner (1951) بناء الضغط في الآبار؛ Corey (1954) العلاقة بين تشبع الزيت والنفاذية النسبية. كل قسم يذكر افتراضاته وحدوده بجانب نتائجه، والنماذج المبسطة والتقريبات (OOIP حجمي بلا تدفق مائي/غطاء غازي، p* وri لهورنر، fw بلا جاذبية/شعري، 30.4375 يوم/شهر) موسومة صراحة. تنبيه تعليمي: هذا المختبر للتعليم فقط — لا تصميم آبار، لا تقييم احتياطي رسمي، لا قرارات سلامة أو تشغيل." data-en="Educational references: Craft &amp; Hawkins, Applied Petroleum Reservoir Engineering; Dake, Fundamentals of Reservoir Engineering; Arps (1945) decline-curve analysis; Vogel (1968) inflow performance for solution-gas-drive wells; Horner (1951) pressure build-up in wells; Corey (1954) interrelation of oil saturation and relative permeability. Each section states its assumptions and limits beside its results, and simplified models and approximations (volumetric OOIP without water influx/gas cap, Horner p* and ri, fw without gravity/capillary, 30.4375 days/month) are explicitly labelled. Educational warning: this lab is for learning only — not well design, not an official reserves assessment, not safety or operations decisions.">مراجع تعليمية: Craft &amp; Hawkins, Applied Petroleum Reservoir Engineering؛ Dake, Fundamentals of Reservoir Engineering؛ Arps (1945) تحليل منحنيات الانحدار؛ Vogel (1968) أداء تدفق آبار النفط والغاز الذائب؛ Horner (1951) بناء الضغط في الآبار؛ Corey (1954) العلاقة بين تشبع الزيت والنفاذية النسبية. كل قسم يذكر افتراضاته وحدوده بجانب نتائجه، والنماذج المبسطة والتقريبات (OOIP حجمي بلا تدفق مائي/غطاء غازي، p* وri لهورنر، fw بلا جاذبية/شعري، 30.4375 يوم/شهر) موسومة صراحة. تنبيه تعليمي: هذا المختبر للتعليم فقط — لا تصميم آبار، لا تقييم احتياطي رسمي، لا قرارات سلامة أو تشغيل.</p>
+<p class="note" data-ar="طريقة الاستخدام: غيّر أي مدخل فتتحدث النتائج ولوحة التحكم والرسم فوراً؛ الصق CSV أو استورده في قسم تحليل الإنتاج؛ صدّر JSON/CSV من اللوحة؛ واسأل صابونة AI (الكرة الحمراء) عن أي قسم أو عن أرقامك الحالية." data-en="How to use: change any input and results, dashboard and chart update instantly; paste or import CSV in the production section; export JSON/CSV from the dashboard; ask Sabouna AI (the red ball) about any section or your current numbers.">طريقة الاستخدام: غيّر أي مدخل فتتحدث النتائج ولوحة التحكم والرسم فوراً؛ الصق CSV أو استورده في قسم تحليل الإنتاج؛ صدّر JSON/CSV من اللوحة؛ واسأل صابونة AI (الكرة الحمراء) عن أي قسم أو عن أرقامك الحالية.</p>
+</section>
+</main>
+<footer>
+<p class="big"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</span> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 32</p>
+<p><span data-ar="للتواصل" data-en="Contact">للتواصل</span>: Instagram <a href="https://instagram.com/hd34">@hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/lab-petroleum-reservoir/" data-ar="رابط المعاينة" data-en="Live preview">رابط المعاينة</a> · <a href="https://github.com/Murtaza-omr/lab-petroleum-reservoir" data-ar="المستودع" data-en="Repository">المستودع</a> · <a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+</footer>
+</div>
+<button id="sabBtn" type="button" aria-label="صابونة AI" aria-expanded="false" aria-controls="sabPanel"><span class="eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+ <div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button id="sabClose" type="button" aria-label="Close">✕</button></div>
+ <div id="sabQuick"></div>
+ <div id="sabMsgs" aria-live="polite"></div>
+ <form id="sabForm"><input id="sabInput" autocomplete="off" aria-label="اسأل صابونة AI"><button type="submit" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+let sabStarted=false;
+const S={};
+const DPM=30.4375; /* days per month, labelled wherever used */
+const T={
+ ar:{invalid:"قيمة غير صالحة — راجع مدخلات القسم (قيم موجبة منتهية وعلاقات فيزيائية صحيحة).",ready:"المختبر جاهز — كل المؤشرات محسوبة من المدخلات الحالية.",changed:"حُدّثت الحسابات",exported:"صُدّر الملف",lang:"بُدّلت اللغة إلى العربية",csvOk:"قُبل CSV وحُسبت الملاءمة",csvBad:"رُفض CSV: ",ask:"اسأل صابونة عن المختبر…",thinking:"صابونة تفكر…",unavail:"خدمة صابونة العامة غير متاحة الآن — اسألني عن أقسام المختبر وأرقامك الحالية وسأجيب محلياً.",overflow:"فيض/انهيار عددي — المدخلات متطرفة فأعطت نتيجة غير منتهية؛ مُسحت نتائج القسم. قلّل القيم المتطرفة.",hello:"أهلاً! أنا صابونة AI. اسألني عن دارسي وIPR أو OOIP أو انحدار آربس أو هورنر أو كوري أو تحليل إنتاج CSV، أو عن أرقامك الحالية في اللوحة."},
+ en:{invalid:"Invalid value — check the section inputs (positive finite values and valid physical relations).",ready:"Lab ready — every indicator is computed from the current inputs.",changed:"Calculations updated",exported:"File exported",lang:"Language switched to English",csvOk:"CSV accepted and fit computed",csvBad:"CSV rejected: ",ask:"Ask Sabouna about the lab…",thinking:"Sabouna is thinking…",unavail:"The general Sabouna service is unavailable right now — ask me about the lab sections or your current numbers and I will answer locally.",overflow:"Numerical overflow/underflow — extreme inputs produced a non-finite result; section results cleared. Reduce the extreme values.",hello:"Hi! I am Sabouna AI. Ask me about Darcy/IPR, OOIP, Arps decline, Horner, Corey or production CSV analysis, or about your current dashboard numbers."}
+};
+function fmt(x,d){if(x===null||x===undefined||!isFinite(x))return "—";if(Math.abs(x)>=1e15)return x.toExponential(3);if(d!==undefined&&Math.abs(x)<10000)return x.toFixed(d);if(Math.abs(x)>=10000)return x.toLocaleString("en-US",{maximumFractionDigits:0});if(Math.abs(x)>=100)return x.toFixed(1);if(Math.abs(x)>=1)return x.toFixed(2);if(x!==0&&Math.abs(x)<0.0005)return x.toExponential(2);return x.toFixed(3)}
+function pct(x,d=1){if(!isFinite(x))return "—";const v=100*x;if(!isFinite(v))return "—";const dd=(v>99.9&&v<100)||(v<0.1&&v>0)?3:d;return v.toFixed(dd)+"%"}
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:NaN}
+function set(id,txt){const e=$(id);if(e)e.textContent=txt}
+function log(msg){const li=document.createElement("li");const t=document.createElement("time");t.textContent=new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB");li.append(t,document.createTextNode(" "+msg));const ul=$("eventLog");ul.prepend(li);while(ul.children.length>30)ul.lastChild.remove()}
+function tx(ar,en){return lang==="ar"?ar:en}
+function warn(id,msg){$(id).textContent=msg||""}
+function clear(ids){ids.forEach(i=>set(i,"—"))}
+function allFin(vals){return vals.every(v=>v===null||v===undefined||(typeof v==="number"&&isFinite(v)))}
+function badField(list){let bad=null;list.forEach(([id,ok,ar,en])=>{const e=$(id);if(e)e.setAttribute("aria-invalid",String(!ok));if(!ok&&!bad)bad=tx(ar,en)});return bad}
+function invalidMsg(bad){return T[lang].invalid+(bad?tx(" الحقل المخالف: "," Offending field: ")+bad+".":"")}
+function fmtTick(v,span){
+ if(!isFinite(v))return "—";
+ const a=Math.abs(v),s=isFinite(span)&&span>0?span:0,step=s?s/4:(a||1)/4;
+ /* decimals from the tick step (no 6-place cap) so tiny spans stay distinct */
+ const dec=u=>Math.min(15,Math.max(0,Math.ceil(-Math.log10((step/u)/5))));
+ const trim=t=>t.includes(".")?t.replace(/\.?0+$/,""):t;
+ /* k/M/B only for a genuinely wide span, not a large offset with a narrow span */
+ if(s>=1e4&&s>=a*0.02){
+  const u=s>=1e9?1e9:s>=1e6?1e6:1e3,suf=u===1e9?"B":u===1e6?"M":"k";
+  return trim((v/u).toFixed(dec(u)))+suf;
+ }
+ const d=s?Math.min(15,Math.max(0,2-Math.floor(Math.log10(s)))):(a?Math.min(15,Math.max(0,2-Math.floor(Math.log10(a)))):0);
+ if(a>=1e4){const t=v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:d});return t==="-0"?"0":t}
+ const t=trim(v.toFixed(d));return t==="-0"?"0":t;
+}
+function chart(id,series,xlab,ylab,markers,ylab2){
+ const cv=$(id);if(!cv)return;const dpr=Math.min(devicePixelRatio||1,1.5);const W=cv.clientWidth||600,H=cv.clientHeight||235;
+ cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H); /* transparent background */
+ const fin=pts=>pts.filter(p=>isFinite(p[0])&&isFinite(p[1]));
+ const left=series.filter(s=>s.axis!=="right"),right=series.filter(s=>s.axis==="right");
+ let pts=[];left.forEach(s=>pts.push(...fin(s.pts)));if(markers)pts.push(...fin(markers.map(m=>[m[0],m[1]])));
+ let ptsR=[];right.forEach(s=>ptsR.push(...fin(s.pts)));
+ let ptsX=pts.concat(ptsR);
+ if(!ptsX.length){g.fillStyle="#a9bedd";g.font="14px system-ui";g.textAlign="center";g.fillText(lang==="ar"?"لا بيانات صالحة للرسم":"No valid data to chart",W/2,H/2);return}
+ const range=(arr,idx,free)=>{let lo=Infinity,hi=-Infinity;arr.forEach(p=>{lo=Math.min(lo,p[idx]);hi=Math.max(hi,p[idx])});
+  if(!free&&idx===1)lo=Math.min(0,lo);
+  if(hi===lo){const pad=Math.abs(hi)*0.1||1;lo-=pad;hi+=pad}
+  else if(free&&idx===1&&(hi-lo)<Math.abs((hi+lo)/2)*0.04){const mid=(hi+lo)/2,pad=Math.max((hi-lo)/2,Math.abs(mid)*0.05);lo=mid-pad;hi=mid+pad}
+  hi+=(hi-lo)*0.08;if(free)lo-=(hi-lo)*0.04;return[lo,hi]};
+ const freeBase=!!(series[0]&&series[0].freeBase);
+ const [x0,x1]=range(ptsX,0,true);
+ const [y0,y1]=pts.length?range(pts,1,freeBase):[0,1];
+ const [z0,z1]=ptsR.length?range(ptsR,1,false):[0,1];
+ g.font="11px system-ui";
+ let lw=0;for(let i=0;i<=4;i++)lw=Math.max(lw,g.measureText(fmtTick(y0+(y1-y0)*i/4,y1-y0)).width);
+ let rw2=0;if(ptsR.length)for(let i=0;i<=4;i++)rw2=Math.max(rw2,g.measureText(fmtTick(z0+(z1-z0)*i/4,z1-z0)).width);
+ const L=Math.min(Math.max(46,lw+22),W*0.32),R=ptsR.length?Math.min(Math.max(46,rw2+22),W*0.32):12,Tp=14,B=34,pw=W-L-R,ph=H-Tp-B;
+ const X=v=>L+(v-x0)/(x1-x0)*pw,Y=v=>Tp+ph-(v-y0)/(y1-y0)*ph,Z=v=>Tp+ph-(v-z0)/(z1-z0)*ph;
+ g.strokeStyle="rgba(125,211,252,.25)";g.fillStyle="#a9bedd";g.lineWidth=1;
+ for(let i=0;i<=4;i++){const yv=y0+(y1-y0)*i/4,y=Y(yv);g.beginPath();g.moveTo(L,y);g.lineTo(W-R,y);g.stroke();
+  g.textAlign="right";g.fillText(fmtTick(yv,y1-y0),L-5,y+4);
+  if(ptsR.length){const zv=z0+(z1-z0)*i/4;g.textAlign="left";g.fillText(fmtTick(zv,z1-z0),W-R+5,Z(zv)+4)}
+  const xv=x0+(x1-x0)*i/4;g.textAlign="center";g.fillText(fmtTick(xv,x1-x0),X(xv),H-B+16)}
+ g.textAlign="center";g.fillText(xlab,L+pw/2,H-4);
+ g.save();g.translate(13,Tp+ph/2);g.rotate(-Math.PI/2);g.fillText(ylab,0,0);g.restore();
+ if(ptsR.length&&ylab2){g.save();g.translate(W-13,Tp+ph/2);g.rotate(Math.PI/2);g.fillText(ylab2,0,0);g.restore()}
+ const cols=["#34d399","#7dd3fc","#c084fc","#fbbf24","#f472b6"];
+ series.forEach((s,si)=>{const Yf=s.axis==="right"?Z:Y;g.strokeStyle=s.color||cols[si%5];g.lineWidth=2.4;g.beginPath();let started=false;
+  s.pts.forEach(p=>{if(!isFinite(p[0])||!isFinite(p[1])){started=false;return}const x=X(p[0]),y=Yf(p[1]);if(!started){g.moveTo(x,y);started=true}else g.lineTo(x,y)});g.stroke();
+  if(s.dots){g.fillStyle=s.color||cols[si%5];fin(s.pts).forEach(p=>{g.beginPath();g.arc(X(p[0]),Yf(p[1]),3.4,0,7);g.fill()})}});
+ if(markers)fin(markers).forEach(m=>{g.fillStyle="#fbbf24";g.beginPath();g.arc(X(m[0]),Y(m[1]),5,0,7);g.fill();g.strokeStyle="#fff";g.stroke()});
+ g.font="11px system-ui";g.textAlign="left";let ly=Tp+12;
+ series.forEach((s,si)=>{const nFin=fin(s.pts).length;if(s.label&&(nFin>=2||(nFin>=1&&s.dots))){g.fillStyle=s.color||cols[si%5];g.fillText("■ "+s.label,L+6,ly);ly+=15}});
+}
+function calcDarcy(){
+ const k=num("dK"),h=num("dH"),pe=num("dPe"),pwf=num("dPwf"),mu=num("dMu"),bo=num("dBo"),re=num("dRe"),rw=num("dRw"),sk=num("dS"),pr=num("dPr"),pb=num("dPb");
+ S.darcy=null;
+ const ids=["rQ","rJ","rDp","rDenom","rQmax","rQv","rQratio"];
+ const bad=badField([["dK",k>0,"النفاذية k","Permeability k"],["dH",h>0,"سماكة الطبقة h","Net thickness h"],["dPe",pe>0,"ضغط الحد pe","Boundary pressure pe"],["dPwf",pwf>=0&&pwf<pe,"ضغط قاع البئر pwf (يجب < pe)","Bottom-hole pressure pwf (must be < pe)"],["dMu",mu>0,"لزوجة النفط μ","Oil viscosity μ"],["dBo",bo>0,"معامل حجم النفط Bo","Oil FVF Bo"],["dRe",re>rw,"نصف قطر التصريف re (يجب > rw)","Drainage radius re (must be > rw)"],["dRw",rw>0,"نصف قطر البئر rw","Wellbore radius rw"],["dS",isFinite(sk),"عامل السكين S","Skin factor S"],["dPr",pr>0,"متوسط ضغط المكمن pr","Average reservoir pressure pr"],["dPb",pb>0,"ضغط الفقاعة pb","Bubble-point pressure pb"]]);
+ if(bad){warn("dWarn",invalidMsg(bad));clear(ids);chart("chartDarcy",[],"pwf (psi)","q (STB/d)");return}
+ const denom=Math.log(re/rw)+sk;
+ if(!(denom>0)){badField([["dS",false,"عامل السكين S","Skin factor S"]]);warn("dWarn",tx("ln(re/rw)+S يجب أن يكون موجباً — سكين سالب كبير جداً لهذه الهندسة.","ln(re/rw)+S must be positive — skin is too negative for this geometry."));clear(ids);chart("chartDarcy",[],"pwf (psi)","q (STB/d)");return}
+ const dp=pe-pwf,q=0.00708*k*h*dp/(mu*bo*denom),J=q/dp;
+ let qmax=null,qv=null,composite=false;const msgs=[];
+ if(denom<1)msgs.push(tx("تحذير: ln(re/rw)+S أصغر من 1 — قرب تفرّد رياضي، النتائج شديدة الحساسية للسكين والهندسة.","Warning: ln(re/rw)+S is below 1 — near a mathematical singularity, results are extremely sensitive to skin and geometry."));
+ if(pwf>=pr){msgs.push(tx("تنبيه: pwf ≥ pr — IPR لا ينطبق (لا سحب من المكمن).","Warning: pwf ≥ pr — IPR does not apply (no drawdown from the reservoir)."))}
+ else if(pr>pb){ /* standard composite IPR, labelled */
+  composite=true;qmax=J*(pr-pb)+J*pb/1.8;
+  qv=pwf>=pb?J*(pr-pwf):J*(pr-pb)+(J*pb/1.8)*(1-0.2*(pwf/pb)-0.8*(pwf/pb)*(pwf/pb));
+  msgs.push(tx("pr > pb — يُستخدم IPR المركّب القياسي الموسوم: خطي J فوق pb وفوغل تحته.","pr > pb — the labelled standard composite IPR is used: linear J above pb, Vogel below it."));
+ }
+ else{qmax=J*pr/1.8;const r=pwf/pr;qv=qmax*(1-0.2*r-0.8*r*r)}
+ if(!allFin([q,J,dp,denom,qmax,qv])||!(q>0&&J>0)){warn("dWarn",T[lang].overflow);clear(ids);chart("chartDarcy",[],"pwf (psi)","q (STB/d)");return}
+ warn("dWarn",msgs.join(" "));
+ S.darcy={k,h,pe,pwf,mu,Bo:bo,re,rw,skin:sk,pr,pb,q,J,drawdown:dp,lnReRwPlusS:denom,vogelQmax:qmax,vogelQ:qv,compositeIPR:composite,model:composite?"steady radial Darcy field units; standard composite IPR (linear J above pb + Vogel below), qmax=J*(pr-pb)+J*pb/1.8 labelled derivation":"steady radial Darcy field units; Vogel saturated, qmax=J*pr/1.8 labelled derivation"};
+ set("rQ",fmt(q));set("rJ",fmt(J));set("rDp",fmt(dp));set("rDenom",fmt(denom));
+ set("rQmax",qmax===null?"—":fmt(qmax));set("rQv",qv===null?"—":fmt(qv));set("rQratio",qv===null?"—":fmt(qv/qmax));
+ const lin=[],vog=[];
+ for(let i=0;i<=40;i++){const pp=pe*i/40;lin.push([pp,J*(pe-pp)])}
+ if(qmax!==null)for(let i=0;i<=60;i++){const pp=pr*i/60;
+  vog.push([pp,composite?(pp>=pb?J*(pr-pp):J*(pr-pb)+(J*pb/1.8)*(1-0.2*(pp/pb)-0.8*(pp/pb)*(pp/pb))):qmax*(1-0.2*(pp/pr)-0.8*(pp/pr)*(pp/pr))])}
+ chart("chartDarcy",[{pts:lin,label:tx("دارسي خطي","Darcy linear")},{pts:vog,label:composite?tx("IPR مركّب (خطي+فوغل)","Composite IPR (linear+Vogel)"):tx("فوغل IPR","Vogel IPR"),color:"#c084fc"}],"pwf (psi)","q (STB/d)",[[pwf,q]]);
+}
+function calcOoip(){
+ const A=num("oA"),h=num("oH"),phi=num("oPhi"),swc=num("oSwc"),boi=num("oBoi"),np=num("oNp"),rft=num("oRfT")/100;
+ S.ooip=null;
+ const ids=["rOoip","rOoipM","rPv","rHcpv","rRf","rEurT","rRem"];
+ const bad=badField([["oA",A>0,"المساحة A","Area A"],["oH",h>0,"السماكة الصافية h","Net thickness h"],["oPhi",phi>0&&phi<1,"المسامية φ","Porosity φ"],["oSwc",swc>=0&&swc<1,"تشبع ماء أولي Swc","Initial water saturation Swc"],["oBoi",boi>0,"Boi أولي","Initial Boi"],["oNp",np>=0,"إنتاج تراكمي Np","Cumulative production Np"],["oRfT",rft>0&&rft<=1,"عامل استخلاص مستهدف","Target recovery factor"]]);
+ if(bad){warn("oWarn",invalidMsg(bad));clear(ids);chart("chartOoip",[],tx("Np (MMSTB)","Np (MMSTB)"),"RF %");return}
+ const pv=7758*A*h*phi,hcpv=pv*(1-swc),ooip=hcpv/boi,rf=np/ooip,eurT=rft*ooip;
+ if(!allFin([pv,hcpv,ooip,rf,eurT])||!(ooip>0&&pv>0)){warn("oWarn",T[lang].overflow);clear(ids);chart("chartOoip",[],tx("Np (MMSTB)","Np (MMSTB)"),"RF %");return}
+ if(rf>1){badField([["oNp",false,"إنتاج تراكمي Np","Cumulative production Np"]]);warn("oWarn",tx("Np أكبر من OOIP (RF فوق 100%) — مدخلات غير متسقة، مُسحت النتائج.","Np exceeds OOIP (RF above 100%) — inconsistent inputs, results cleared."));clear(ids);chart("chartOoip",[],tx("Np (MMSTB)","Np (MMSTB)"),"RF %");return}
+ let rem=eurT-np;const msgs=[];
+ if(rem<0){msgs.push(tx("الهدف RF المستهدف تجاوزه الإنتاج الحالي أصلاً — المتبقي صفر.","Target RF is already exceeded by current production — remaining is zero."));rem=0}
+ if(!allFin([rem])){warn("oWarn",T[lang].overflow);clear(ids);chart("chartOoip",[],tx("Np (MMSTB)","Np (MMSTB)"),"RF %");return}
+ warn("oWarn",msgs.join(" "));
+ S.ooip={A,h,phi,Swc:swc,Boi:boi,Np:np,ooip,ooipMMSTB:ooip/1e6,poreVolumeRB:pv,hcpvRB:hcpv,recoveryFactor:rf,targetRF:rft,eurAtTarget:eurT,remainingToTarget:rem,model:"volumetric OOIP & recovery factor, simplified, no water influx, no gas cap, not a material balance"};
+ set("rOoip",fmt(ooip));set("rOoipM",fmt(ooip/1e6));set("rPv",fmt(pv));set("rHcpv",fmt(hcpv));
+ set("rRf",pct(rf));set("rEurT",fmt(eurT));set("rRem",fmt(rem));
+ const xmax=ooip/1e6,pts=[]; /* clipped at RF=100% */
+ for(let i=0;i<=20;i++){const x=xmax*i/20;pts.push([x,Math.min(100,x*1e6/ooip*100)])}
+ chart("chartOoip",[{pts,label:tx("RF مقابل Np (حتى 100%)","RF vs Np (to 100%)")}],tx("Np (MMSTB)","Np (MMSTB)"),"RF %",[[np/1e6,rf*100],[eurT/1e6,rft*100]]);
+}
+function arpsQ(type,qi,Di,b,t){
+ if(type==="exp"||b===0)return qi*Math.exp(-Di*t);
+ if(type==="harm"||b===1)return qi/(1+Di*t);
+ return qi/Math.pow(1+b*Di*t,1/b);
+}
+function arpsNp(type,qi,Di,b,t){ /* STB, closed form x days/month */
+ let v;
+ if(type==="exp"||b===0)v=qi/Di*(1-Math.exp(-Di*t));
+ else if(type==="harm"||b===1)v=qi/Di*Math.log(1+Di*t);
+ else v=qi/((1-b)*Di)*(1-Math.pow(1+b*Di*t,(b-1)/b));
+ return v*DPM;
+}
+function calcArps(){
+ const qi=num("aQi"),Di=num("aDi"),b=num("aB"),qe=num("aQe"),t=num("aT"),type=$("aType").value;
+ S.arps=null;
+ const ids=["rAqT","rANpT","rATe","rAEur","rADt","rAType"];
+ const bad=badField([["aQi",qi>0,"المعدل الأولي qi","Initial rate qi"],["aDi",Di>0,"معدل الانحدار الأولي Di","Initial decline rate Di"],["aB",type!=="hyp"||(isFinite(b)&&b>=0&&b<=2),"الأس b (بين 0 و2 للقطعي)","Exponent b (0–2 for hyperbolic)"],["aQe",qe>0,"المعدل الاقتصادي qe","Economic limit rate qe"],["aT",t>=0,"أفق التقييم t","Evaluation horizon t"]]);
+ if(bad){warn("aWarn",invalidMsg(bad));clear(ids);chart("chartArps",[],tx("t (شهر)","t (months)"),"q (STB/d)");return}
+ const bb=type==="exp"?0:type==="harm"?1:b;
+ const msgs=[];
+ if(type==="hyp"&&b>1)msgs.push(tx("تنبيه: b>1 — EUR طويل الأجل قد يُبالغ فيه بشدة.","Warning: b>1 — long-term EUR can be greatly overstated."));
+ if(type==="hyp"&&b===0)msgs.push(tx("ملاحظة: b=0 في النوع القطعي يعني انحداراً أسياً فعلياً.","Note: b=0 in hyperbolic type is effectively exponential decline."));
+ if(type==="hyp"&&b===1)msgs.push(tx("ملاحظة: b=1 في النوع القطعي يعني انحداراً توافقياً فعلياً.","Note: b=1 in hyperbolic type is effectively harmonic decline."));
+ if(type!=="hyp")msgs.push(tx("قيمة b تُتجاهل في النوع الأسي/التوافقي.","The b input is ignored for exponential/harmonic type."));
+ let te=null,eur=null;
+ if(qe>=qi){msgs.push(tx("qe عند/فوق qi — المعدل الاقتصادي متجاوز أصلاً، لا EUR مستقبلي.","qe at/above qi — economic limit already passed, no future EUR."));te=0;eur=0}
+ else{
+  if(bb===0)te=Math.log(qi/qe)/Di;
+  else if(bb===1)te=(qi/qe-1)/Di;
+  else te=(Math.pow(qi/qe,bb)-1)/(bb*Di);
+  eur=isFinite(te)?arpsNp(type,qi,Di,bb,te):NaN;
+ }
+ const qT=arpsQ(type,qi,Di,bb,t),npT=arpsNp(type,qi,Di,bb,t);
+ const Dt=bb===0?Di:Di/(1+bb*Di*t);
+ if(!allFin([qT,npT,te,eur,Dt])){warn("aWarn",T[lang].overflow);clear(ids);chart("chartArps",[],tx("t (شهر)","t (months)"),"q (STB/d)");return}
+ warn("aWarn",msgs.join(" "));
+ const typeName=type==="exp"?tx("أسي","Exponential"):type==="harm"?tx("توافقي","Harmonic"):bb===0?tx("قطعي (=أسي فعلياً)","Hyperbolic (=exponential)"):bb===1?tx("قطعي (=توافقي فعلياً)","Hyperbolic (=harmonic)"):tx("قطعي","Hyperbolic");
+ S.arps={type,qi,DiPerMonth:Di,b:bb,qe,horizonMonths:t,qAtT:qT,npAtT:npT,timeToQeMonths:te,eurToQe:eur,declineAtT:Dt,daysPerMonth:DPM,model:"Arps closed-form cumulative, labelled days/month"};
+ set("rAqT",fmt(qT));set("rANpT",fmt(npT));set("rATe",fmt(te));set("rAEur",fmt(eur));set("rADt",fmt(Dt,4));set("rAType",typeName);
+ const tmax=Math.max(t,te||0,12)*1.05,qpts=[],npts=[];
+ for(let i=0;i<=60;i++){const tt=tmax*i/60;qpts.push([tt,arpsQ(type,qi,Di,bb,tt)]);npts.push([tt,arpsNp(type,qi,Di,bb,tt)])}
+ chart("chartArps",[{pts:qpts,label:"q (STB/d)"},{pts:npts,label:"Np (STB)",color:"#c084fc",axis:"right"}],tx("t (شهر)","t (months)"),"q (STB/d)",[[t,qT]],"Np (STB)");
+}
+function calcHorner(){
+ const m=num("hM"),p1=num("hP1"),pwf=num("hPwf"),tp=num("hTp"),phi=num("hPhi"),mu=num("hMu"),ct=num("hCt"),rw=num("hRw"),h=num("hH"),q=num("hQ"),bo=num("hBo");
+ S.horner=null;
+ const ids=["rHk","rHSkin","rHpStar","rHRi","rHDpSkin","rHFe"];
+ const bad=badField([["hM",m>0,"ميل هورنر m","Horner slope m"],["hP1",p1>0,"p1hr","p1hr"],["hPwf",pwf>=0,"pwf قبل الإغلاق","pwf before shut-in"],["hTp",tp>0,"زمن الإنتاج tp","Producing time tp"],["hPhi",phi>0&&phi<1,"المسامية φ","Porosity φ"],["hMu",mu>0,"اللزوجة μ","Viscosity μ"],["hCt",ct>0,"الانضغاطية الكلية ct","Total compressibility ct"],["hRw",rw>0,"نصف قطر البئر rw","Wellbore radius rw"],["hH",h>0,"السماكة h","Thickness h"],["hQ",q>0,"معدل قبل الإغلاق q","Rate before shut-in q"],["hBo",bo>0,"Bo","Bo"]]);
+ if(bad){warn("hWarn",invalidMsg(bad));clear(ids);chart("chartHorner",[],"log10 H","p (psi)");return}
+ const k=162.6*q*bo*mu/(m*h);
+ const skin=1.151*((p1-pwf)/m-Math.log10(k/(phi*mu*ct*rw*rw))+3.23);
+ const pStar=p1+m*Math.log10(tp+1);
+ const ri=0.0325*Math.sqrt(k*tp/(phi*mu*ct));
+ const dpSkin=0.8686*m*skin;
+ const draw=pStar-pwf;
+ const fe=draw>0?(draw-dpSkin)/draw:null;
+ if(!allFin([k,skin,pStar,ri,dpSkin,fe])||!(k>0&&ri>=0)){warn("hWarn",T[lang].overflow);clear(ids);chart("chartHorner",[],"log10 H","p (psi)");return}
+ const msgs=[];
+ if(p1<=pwf)msgs.push(tx("تنبيه: p1hr عند/تحت pwf — بناء ضغط غير معتاد، راجع البيانات.","Warning: p1hr at/below pwf — unusual buildup, review the data."));
+ if(fe===null)msgs.push(tx("كفاءة التدفق غير معرّفة لأن p*−pwf غير موجب.","Flow efficiency undefined because p*−pwf is not positive."));
+ warn("hWarn",msgs.join(" "));
+ S.horner={m,p1hr:p1,pwf,tpHr:tp,phi,mu,ct,rw,h,q,Bo:bo,k,skin,pStarApprox:pStar,radiusInvestigationFtApprox:ri,skinPressureDrop:dpSkin,flowEfficiencyApprox:fe,model:"Horner infinite-acting; p* and ri labelled approximations, ri coefficient 0.0325 ft/hr units"};
+ set("rHk",fmt(k));set("rHSkin",fmt(skin));set("rHpStar",fmt(pStar));set("rHRi",fmt(ri));set("rHDpSkin",fmt(dpSkin));set("rHFe",fe===null?"—":fmt(fe));
+ const pts=[];const dtMax=tp*1000; /* extend Δt so the line reaches p* (H→1) */
+ for(let i=0;i<=80;i++){const dt=Math.pow(10,-2+(Math.log10(dtMax)+2)*i/80);const H=(tp+dt)/dt;pts.push([Math.log10(H),pStar-m*Math.log10(H)])}
+ chart("chartHorner",[{pts,label:tx("خط هورنر","Horner line"),freeBase:true}],"log10((tp+Δt)/Δt)","p (psi)",[[Math.log10(tp+1),p1],[0,pStar]]);
+}
+function calcCorey(){
+ const swc=num("cSwc"),sor=num("cSor"),krw0=num("cKrw0"),kro0=num("cKro0"),nw=num("cNw"),no=num("cNo"),muw=num("cMuw"),muo=num("cMuo"),sw=num("cSw");
+ S.corey=null;
+ const ids=["rCSwn","rCKrw","rCKro","rCFw","rCFo","rCCross","rCM"];
+ const bad=badField([["cSwc",swc>=0&&swc+sor<1,"Swc (مع Sor أصغر من 1)","Swc (with Sor below 1)"],["cSor",sor>=0&&swc+sor<1,"Sor (مع Swc أصغر من 1)","Sor (with Swc below 1)"],["cKrw0",krw0>0&&krw0<=1,"krw0 طرفي","Endpoint krw0"],["cKro0",kro0>0&&kro0<=1,"kro0 طرفي","Endpoint kro0"],["cNw",nw>0,"أس الماء nw","Water exponent nw"],["cNo",no>0,"أس النفط no","Oil exponent no"],["cMuw",muw>0,"لزوجة الماء μw","Water viscosity μw"],["cMuo",muo>0,"لزوجة النفط μo","Oil viscosity μo"],["cSw",isFinite(sw),"تشبع تقييم Sw","Evaluation saturation Sw"]]);
+ if(bad){warn("cWarn",invalidMsg(bad));clear(ids);chart("chartCorey",[],"Sw","kr / fw");return}
+ const swMax=1-sor;
+ if(sw<swc||sw>swMax){
+  badField([["cSw",false,"تشبع تقييم Sw","Evaluation saturation Sw"]]);
+  warn("cWarn",tx("Sw خارج المجال الفيزيائي [Swc, 1−Sor] = [","Sw outside the physical range [Swc, 1−Sor] = [")+fmt(swc,3)+", "+fmt(swMax,3)+"] — "+tx("مُسحت النتائج.","results cleared."));
+  clear(ids);chart("chartCorey",[],"Sw","kr / fw");return}
+ const den=1-swc-sor;
+ const krAt=s=>{const sn=(s-swc)/den;return[krw0*Math.pow(sn,nw),kro0*Math.pow(1-sn,no),sn]};
+ const [krw,kro,swn]=krAt(sw);
+ const fw=krw===0?0:1/(1+(kro*muw)/(krw*muo));
+ let lo=swc,hi=swMax;
+ for(let i=0;i<80;i++){const mid=(lo+hi)/2;const [a,b]=krAt(mid);if(a<b)lo=mid;else hi=mid}
+ const cross=(lo+hi)/2;
+ const M=(krw0/muw)/(kro0/muo);
+ if(!allFin([swn,krw,kro,fw,1-fw,cross,M])||!(M>0)){warn("cWarn",T[lang].overflow);clear(ids);chart("chartCorey",[],"Sw","kr / fw");return}
+ warn("cWarn","");
+ S.corey={Swc:swc,Sor:sor,krw0,kro0,nw,no,muw,muo,Sw:sw,Swn:swn,krw,kro,fw,fo:1-fw,crossoverSw:cross,endpointMobilityRatio:M,model:"Corey; fw no gravity/capillary (labelled simplified Buckley-Leverett)"};
+ set("rCSwn",fmt(swn));set("rCKrw",fmt(krw,4));set("rCKro",fmt(kro,4));set("rCFw",pct(fw));set("rCFo",pct(1-fw));set("rCCross",fmt(cross,3));set("rCM",fmt(M));
+ const pw=[],po=[],pf=[];
+ for(let i=0;i<=50;i++){const s2=swc+den*i/50;const [a,b]=krAt(s2);pw.push([s2,a]);po.push([s2,b]);pf.push([s2,a===0?0:1/(1+(b*muw)/(a*muo))])}
+ chart("chartCorey",[{pts:pw,label:"krw"},{pts:po,label:"kro",color:"#7dd3fc"},{pts:pf,label:"fw",color:"#c084fc"}],"Sw","kr / fw",[[sw,fw],[cross,krAt(cross)[0]]]);
+}
+const SAMPLE_CSV=(()=>{const rows=["month,rate"];for(let m=1;m<=24;m++)rows.push(m+","+(1200*Math.exp(-0.06*(m-1))).toFixed(1));return rows.join("\n")})();
+function parseCSV(text){
+ const lines=text.replace(/\r\n?/g,"\n").split("\n");
+ while(lines.length&&lines[lines.length-1].trim()==="")lines.pop();
+ if(lines.length<6)throw new Error(tx("يلزم ترويسة و5 صفوف على الأقل","header plus at least 5 rows required"));
+ if(lines.length>5001)throw new Error(tx("أكثر من 5000 صف","more than 5000 rows"));
+ if(lines[0].split(",").map(x=>x.trim()).join(",")!=="month,rate")throw new Error(tx("الترويسة يجب أن تكون month,rate (مسافات حول الفاصلة مقبولة)","header must be month,rate (spaces around the comma accepted)"));
+ const numRe=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+ const rows=[];let prev=null;
+ for(let i=1;i<lines.length;i++){
+  const line=lines[i];
+  if(line.trim()==="")throw new Error(tx("سطر فارغ عند ","blank line at ")+(i+1));
+  const parts=line.split(",");
+  if(parts.length!==2)throw new Error(tx("صف بأعمدة غير 2 عند السطر ","row without exactly 2 columns at line ")+(i+1));
+  const ms=parts[0].trim(),rs=parts[1].trim();
+  if(!/^\d+$/.test(ms))throw new Error(tx("month ليس عدداً صحيحاً غير سالب عند السطر ","month is not a non-negative integer at line ")+(i+1));
+  if(!numRe.test(rs))throw new Error(tx("rate ليس رقماً صالحاً عند السطر ","rate is not a valid number at line ")+(i+1));
+  const month=Number(ms),rate=Number(rs);
+  if(!Number.isSafeInteger(month)||month>Number.MAX_SAFE_INTEGER-12)throw new Error(tx("month خارج النطاق الآمن (يلزم هامش 12 شهراً للتوقع)","month out of safe range (12-month forecast headroom required)"));
+  if(!(isFinite(rate)&&rate>0&&rate<=1e9))throw new Error(tx("rate يجب أن يكون موجباً منتهياً عند السطر ","rate must be positive and finite at line ")+(i+1));
+  if(prev!==null&&month!==prev+1)throw new Error(tx("الأشهر يجب أن تتتالى بفارق 1 بلا فجوات/تكرار (السطر ","months must be consecutive step 1 with no gaps/duplicates (line ")+(i+1)+")");
+  prev=month;rows.push({month,rate});
+ }
+ return rows;
+}
+function calcProdCsv(){
+ const qe=num("fQe");
+ S.prodcsv=null;
+ const ids=["rCsvN","rCsvDi","rCsvQi","rCsvR2","rCsvNext","rCsvEur","rCsvCum"];
+ const cap=tx("جدول توقع 12 شهراً","12-month forecast table");
+ const fail=msg=>{warn("fWarn",msg);clear(ids);
+  $("fcTable").innerHTML="<caption>"+cap+"</caption><tr><td>"+tx("لا توقع متاح","No forecast available")+"</td></tr>";
+  chart("chartCsv",[],tx("شهر","month"),"q (STB/d)")};
+ const bad=badField([["fQe",qe>0,"المعدل الاقتصادي qe","Economic limit rate qe"]]);
+ if(bad){fail(invalidMsg(bad));return}
+ let rows;
+ try{rows=parseCSV($("csvText").value)}catch(err){badField([["csvText",false,"بيانات CSV","CSV data"]]);fail(T[lang].csvBad+err.message);return}
+ badField([["csvText",true,"بيانات CSV","CSV data"]]);
+ const n=rows.length,t0=rows[0].month;
+ const xs=rows.map(r=>r.month-t0),ys=rows.map(r=>Math.log(r.rate));
+ const mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
+ let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)*(x-mx)});
+ const slope=sxy/sxx,intercept=my-slope*mx;
+ let ssRes=0,ssTot=0;xs.forEach((x,i)=>{const f=intercept+slope*x;ssRes+=(ys[i]-f)**2;ssTot+=(ys[i]-my)**2});
+ const r2=ssTot>0?1-ssRes/ssTot:NaN;
+ const Di=-slope,qiFit=Math.exp(intercept);
+ const qNowFit=Math.exp(intercept+slope*(n-1));
+ const forecast=[];for(let j=1;j<=12;j++)forecast.push({month:rows[n-1].month+j,rate:Math.exp(intercept+slope*(n-1+j))});
+ const cumHist=rows.reduce((a,r)=>a+r.rate,0)*DPM;
+ const msgs=[];
+ let eurRem=null;
+ if(Di<=0){msgs.push(tx("الانحدار الملائم غير موجب (Di≤0) — لا انحدار أسي، EUR المتبقي غير معرّف.","Fitted decline is not positive (Di≤0) — no exponential decline, remaining EUR undefined."))}
+ else if(qNowFit<=qe){msgs.push(tx("المعدل الملائم الحالي عند/تحت qe — EUR المتبقي صفر.","Fitted current rate at/below qe — remaining EUR is zero."));eurRem=0}
+ else eurRem=(qNowFit-qe)/Di*DPM;
+ if(!allFin([Di,qiFit,qNowFit,cumHist,eurRem,...forecast.map(f=>f.rate)])||!(qiFit>0&&qNowFit>0)){fail(T[lang].overflow);return}
+ if(globalThis.__csvSynthetic)msgs.push(tx("البيانات الحالية عيّنة اصطناعية موسومة.","Current data is the labelled synthetic sample."));
+ warn("fWarn",msgs.join(" "));
+ S.prodcsv={rows:n,firstMonth:t0,lastMonth:rows[n-1].month,DiPerMonth:Di,qiFit,r2Log:isFinite(r2)?r2:null,qNowFit,nextForecast:forecast[0].rate,forecast12:forecast,remainingEurToQe:eurRem,qe,historicalCumulativeApprox:cumHist,syntheticSample:!!globalThis.__csvSynthetic,daysPerMonth:DPM,model:"exponential fit on ln q; EUR to qe labelled"};
+ set("rCsvN",String(n));set("rCsvDi",fmt(Di,4));set("rCsvQi",fmt(qiFit));set("rCsvR2",fmt(r2,3));
+ set("rCsvNext",fmt(forecast[0].rate));set("rCsvEur",eurRem===null?"—":fmt(eurRem));set("rCsvCum",fmt(cumHist));
+ const head=lang==="ar"?["الشهر (توقع)","المعدل STB/d"]:["Month (forecast)","Rate STB/d"];
+ $("fcTable").innerHTML="<caption>"+cap+"</caption><tr>"+head.map(h=>'<th scope="col">'+h+"</th>").join("")+"</tr>"+
+  forecast.map(f=>"<tr><td>"+f.month+"</td><td>"+fmt(f.rate)+"</td></tr>").join("");
+ const fitPts=rows.map((r,i)=>[r.month,Math.exp(intercept+slope*xs[i])]);
+ const fcPts=[[rows[n-1].month,qNowFit],...forecast.map(f=>[f.month,f.rate])];
+ chart("chartCsv",[{pts:rows.map(r=>[r.month,r.rate]),dots:true,label:tx("معدل فعلي","actual rate"),freeBase:true},
+  {pts:fitPts,label:tx("ملاءمة أسية","exponential fit"),color:"#7dd3fc"},
+  {pts:fcPts,label:tx("توقع 12 شهراً","12-month forecast"),color:"#fbbf24"}],tx("شهر","month"),"q (STB/d)");
+}
+const KPI_DEFS=[
+ ["kQ","q دارسي (STB/d)","Darcy q (STB/d)",()=>S.darcy?fmt(S.darcy.q):"—"],
+ ["kJ","J (STB/d/psi)","J (STB/d/psi)",()=>S.darcy?fmt(S.darcy.J):"—"],
+ ["kQmax","qmax فوغل (STB/d)","Vogel qmax (STB/d)",()=>S.darcy&&S.darcy.vogelQmax!==null?fmt(S.darcy.vogelQmax):"—"],
+ ["kOoip","OOIP (MMSTB)","OOIP (MMSTB)",()=>S.ooip?fmt(S.ooip.ooipMMSTB):"—"],
+ ["kRf","عامل الاستخلاص الحالي","Current recovery factor",()=>S.ooip?pct(S.ooip.recoveryFactor):"—"],
+ ["kEur","EUR آربس حتى qe (STB)","Arps EUR to qe (STB)",()=>S.arps?fmt(S.arps.eurToQe):"—"],
+ ["kTe","زمن الوصول qe (شهر)","Time to qe (months)",()=>S.arps?fmt(S.arps.timeToQeMonths):"—"],
+ ["kK","k هورنر (mD)","Horner k (mD)",()=>S.horner?fmt(S.horner.k):"—"],
+ ["kSkin","سكين هورنر S","Horner skin S",()=>S.horner?fmt(S.horner.skin):"—"],
+ ["kFw","كسر تدفق الماء fw","Water fractional flow fw",()=>S.corey?pct(S.corey.fw):"—"],
+ ["kCross","نقطة تساوي كوري Sw","Corey crossover Sw",()=>S.corey?fmt(S.corey.crossoverSw,3):"—"],
+ ["kDi","Di ملائم CSV (/شهر)","CSV fitted Di (/month)",()=>S.prodcsv?fmt(S.prodcsv.DiPerMonth,4)+(S.prodcsv.syntheticSample?(lang==="ar"?" (عيّنة اصطناعية)":" (synthetic sample)"):""):"—"]
+];
+const prevKpi={};
+function renderKpis(){
+ const box=$("kpis");box.innerHTML="";
+ KPI_DEFS.forEach(([id,ar,en,get])=>{
+  const val=get();
+  const div=document.createElement("div");div.className="kpi"+(prevKpi[id]!==undefined&&prevKpi[id]!==val?" changed":"");
+  prevKpi[id]=val;
+  const k=document.createElement("div");k.className="k";k.textContent=lang==="ar"?ar:en;
+  const v=document.createElement("div");v.className="v";v.id=id;v.textContent=val;
+  div.append(k,v);box.append(div);
+ });
+}
+function recalc(){calcDarcy();calcOoip();calcArps();calcHorner();calcCorey();calcProdCsv();renderKpis()}
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);log(T[lang].exported+": "+name)}
+const DISCLAIMER="Educational only — not well design, official reserves assessment, safety or operations decisions. Labelled simplified models: steady radial Darcy; Vogel saturated with qmax=J*pr/1.8 derivation, standard composite IPR when pr>pb; volumetric OOIP & recovery factor without water influx or gas cap (not a material balance); Arps closed forms with 30.4375 days/month; Horner p* and ri (coefficient 0.0325) approximations; Corey fw without gravity/capillary; CSV exponential ln-q fit, syntheticSample flag states provenance.";
+$("expJson").addEventListener("click",()=>download("lab32-petroleum-reservoir.json",JSON.stringify({lab:"LAB 32 Petroleum & Reservoir Engineering",developer:"Developer Mortada / المطور مرتضى",contact:{instagram:"@hd34",phones:["+17633422732","+447576061496"]},disclaimer:DISCLAIMER,exportedAt:new Date().toISOString(),results:S},(k,v)=>(typeof v==="number"&&!isFinite(v))?"invalid-or-unavailable":v,2),"application/json"));
+$("expCsv").addEventListener("click",()=>{
+ const rows=[["section","metric","value"]];
+ rows.push(["meta","developer","Developer Mortada / المطور مرتضى"],["meta","contact","@hd34 +17633422732 +447576061496"],["meta","disclaimer",DISCLAIMER]);
+ const walk=(sec,obj)=>{if(obj===null||obj===undefined){rows.push([sec,"status","invalid-or-unavailable"]);return}Object.entries(obj).forEach(([k,v])=>{
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object")v.forEach((item,i)=>walk(sec+"."+k+"["+i+"]",item));
+  else if(v!==null&&typeof v==="object")walk(sec+"."+k,v);
+  else rows.push([sec,k,(v===null||v===undefined||(typeof v==="number"&&!isFinite(v)))?"invalid-or-unavailable":Array.isArray(v)?v.join(" "):String(v)])})};
+ Object.entries(S).forEach(([k,v])=>walk(k,v));
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+ download("lab32-petroleum-reservoir.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+});
+function applyLang(l){
+ lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(e=>{e.textContent=l==="ar"?e.dataset.ar:e.dataset.en});
+ $("langAr").setAttribute("aria-pressed",String(l==="ar"));$("langEn").setAttribute("aria-pressed",String(l==="en"));
+ $("sabInput").placeholder=T[l].ask;$("sabInput").setAttribute("aria-label",l==="ar"?"اسأل صابونة AI":"Ask Sabouna AI");
+ $("sabBtn").setAttribute("aria-label",l==="ar"?"صابونة AI":"Sabouna AI");
+ $("sabPanel").setAttribute("aria-label",l==="ar"?"صابونة AI":"Sabouna AI");
+ $("csvFile").setAttribute("aria-label",l==="ar"?"استيراد ملف CSV":"Import CSV file");
+ $("langGroup").setAttribute("aria-label",l==="ar"?"اللغة":"Language");
+ $("tocNav").setAttribute("aria-label",l==="ar"?"الأقسام":"Sections");
+ if(!sabStarted&&$("sabMsgs").children.length===1)$("sabMsgs").firstChild.textContent=T[l].hello;
+ $("sabClose").setAttribute("aria-label",l==="ar"?"إغلاق":"Close");
+ document.title=l==="ar"?"LAB 32 — مختبر هندسة النفط والمكامن":"LAB 32 — Petroleum & Reservoir Engineering Lab";
+ [["chartDarcy","رسم IPR دارسي وفوغل","Darcy and Vogel IPR chart"],["chartOoip","رسم عامل الاستخلاص","Recovery factor chart"],["chartArps","رسم انحدار آربس","Arps decline chart"],["chartHorner","رسم خط هورنر","Horner line chart"],["chartCorey","رسم كوري وكسر التدفق","Corey and fractional flow chart"],["chartCsv","رسم إنتاج CSV والملاءمة","Production CSV and fit chart"]].forEach(([id,ar,en])=>{const c=$(id);c.setAttribute("role","img");c.setAttribute("aria-label",l==="ar"?ar:en)});
+ renderQuick();recalc();
+}
+$("langAr").addEventListener("click",()=>{applyLang("ar");log(T.ar.lang)});
+$("langEn").addEventListener("click",()=>{applyLang("en");log(T.en.lang)});
+document.querySelectorAll("input,textarea,select").forEach(e=>{
+ if(e.id==="sabInput"||e.id==="csvFile")return;
+ e.addEventListener("input",()=>{if(e.id==="csvText")globalThis.__csvSynthetic=false;recalc()});
+ e.addEventListener("change",()=>log(T[lang].changed));
+});
+$("csvSample").addEventListener("click",()=>{
+ const cur=$("csvText").value;
+ if(cur.trim()&&cur!==SAMPLE_CSV&&!confirm(tx("سيُستبدل محتوى CSV الحالي بالعيّنة الاصطناعية. متابعة؟","Current CSV content will be replaced by the synthetic sample. Continue?")))return;
+ $("csvText").value=SAMPLE_CSV;globalThis.__csvSynthetic=true;recalc();log(lang==="ar"?"حُمّلت عيّنة اصطناعية موسومة":"Labelled synthetic sample loaded")});
+$("csvFile").addEventListener("change",ev=>{
+ const file=ev.target.files[0];if(!file)return;
+ if(file.size>1048576){const m=T[lang].csvBad+tx("الملف أكبر من 1MB — رُفض الاستيراد.","file larger than 1MB — import rejected.");warn("fWarn",m);log(m);ev.target.value="";return}
+ file.text().then(t=>{$("csvText").value=t;globalThis.__csvSynthetic=false;recalc();log(S.prodcsv?T[lang].csvOk:T[lang].csvBad)}).catch(()=>{const m=T[lang].csvBad+tx("خطأ في قراءة الملف.","file read error.");warn("fWarn",m);log(m)});
+ ev.target.value="";
+});
+function updateScroll(){const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;$("scrollProg").style.width=(max>0?100*h.scrollTop/max:0)+"%"}
+addEventListener("scroll",updateScroll,{passive:true});
+let resizeT;addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(recalc,180)});
+/* Sabouna AI — local answers use whole-word/phrase matching only (no substring hijack) */
+const sabHistory=[];
+function sabMsg(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;const box=$("sabMsgs");box.append(d);while(box.children.length>60)box.firstChild.remove();box.scrollTop=box.scrollHeight;return d}
+function renderQuick(){
+ const qs=lang==="ar"?["ما هذا المختبر؟","اشرح دارسي وIPR","ما أرقامي الحالية؟","كيف أستخدم CSV؟"]:["What is this lab?","Explain Darcy and IPR","What are my current numbers?","How do I use CSV?"];
+ const box=$("sabQuick");box.innerHTML="";
+ qs.forEach(q=>{const b=document.createElement("button");b.type="button";b.textContent=q;b.addEventListener("click",()=>askSab(q));box.append(b)});
+}
+function normQ(q){return " "+q.toLowerCase().replace(/[^\p{L}\p{N}.]+/gu," ").replace(/\s+/g," ").trim()+" "}
+function stripAr(t){return t.replace(/^(وال|بال|فال|كال|لل|ال|و|ب|ل)(?=[\u0600-\u06FF]{2,})/,"")}
+function has(q,phrases){
+ const toks=normQ(q).trim().split(" ").filter(Boolean).map(stripAr);
+ return phrases.some(p=>{const pt=p.toLowerCase().split(" ").map(stripAr);
+  for(let i=0;i+pt.length<=toks.length;i++)if(pt.every((w,j)=>toks[i+j]===w))return true;
+  return false});
+}
+function csvAnswer(){
+ const ar=lang==="ar";
+ return (ar?"الصق أو استورد CSV بترويسة month,rate و5 صفوف على الأقل بأشهر متتالية بلا فجوات؛ يلائم المختبر انحداراً أسياً على ln q ويعرض Di وR² وتوقع 12 شهراً وEUR متبقياً حتى qe. ":"Paste or import CSV with header month,rate and at least 5 rows with consecutive months and no gaps; the lab fits exponential decline on ln q and shows Di, R², a 12-month forecast and remaining EUR to qe. ")+(S.prodcsv?(ar?`Di الحالي ${fmt(S.prodcsv.DiPerMonth,4)}/شهر وR²=${fmt(S.prodcsv.r2Log,3)}${S.prodcsv.syntheticSample?" (من عيّنة اصطناعية موسومة)":""}.`:`Current Di is ${fmt(S.prodcsv.DiPerMonth,4)}/month with R²=${fmt(S.prodcsv.r2Log,3)}${S.prodcsv.syntheticSample?" (from the labelled synthetic sample)":""}.`):"");
+}
+function localAnswer(q){
+ const ar=lang==="ar";
+ if(has(q,["ما هذا المختبر","what is this lab","هذا المختبر","this lab"])&&!has(q,["أرقامي","current numbers","my numbers"]))
+  return ar?"هذا LAB 32 ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS: ستة أقسام حقيقية — دارسي شعاعي وIPR فوغل، OOIP حجمي، انحدار آربس، اختبار هورنر، كوري وكسر تدفق، وتحليل إنتاج CSV. غيّر أي مدخل وتتحدث لوحة التحكم فوراً. المطور مرتضى. تعليمي فقط.":"This is LAB 32 in MURTAZA ENGINEERING & TECHNOLOGY LABS: six real sections — radial Darcy and Vogel IPR, volumetric OOIP, Arps decline, Horner test, Corey fractional flow, and production CSV analysis. Change any input and the dashboard updates instantly. Developer Mortada. Educational only.";
+ if(has(q,["دارسي","darcy","ipr","فوغل","vogel","إنتاجية","productivity","مؤشر الإنتاجية"]))
+  return (ar?"قسم دارسي يحسب q شعاعياً مستقراً بوحدات حقلية وJ=q/Δp، وفوغل يعطي IPR منحنياً لمكمن مشبع تحت ضغط الفقاعة مع qmax=J·pr/1.8، وعند pr>pb IPR مركّب قياسي موسوم (خطي فوق pb + فوغل تحته). ":"Darcy computes steady radial q in field units with J=q/Δp, and Vogel gives the curved IPR for a saturated reservoir below bubble point with qmax=J·pr/1.8, plus the labelled standard composite IPR when pr>pb (linear above pb + Vogel below). ")+(S.darcy?(ar?`أرقامك: q=${fmt(S.darcy.q)} STB/d، J=${fmt(S.darcy.J)}`+(S.darcy.vogelQmax!==null?`، qmax=${fmt(S.darcy.vogelQmax)} STB/d.`:"."):"Your numbers: q="+fmt(S.darcy.q)+" STB/d, J="+fmt(S.darcy.J)+(S.darcy.vogelQmax!==null?", qmax="+fmt(S.darcy.vogelQmax)+" STB/d.":".")):"");
+ if(has(q,["ooip","احتياطي","الاحتياطي","موازنة المادة","material balance","عامل الاستخلاص","recovery factor"]))
+  return (ar?"قسم OOIP الحجمي وعامل الاستخلاص: نموذج حجمي مبسط موسوم (ليس موازنة مادة) بلا تدفق مائي ولا غطاء غازي: OOIP=7758·A·h·φ·(1−Swc)/Boi وعامل استخلاص من Np. ":"Volumetric OOIP & recovery factor: a labelled simplified volumetric model (not a material balance) with no water influx or gas cap: OOIP=7758·A·h·φ·(1−Swc)/Boi and recovery factor from Np. ")+(S.ooip?(ar?`OOIP=${fmt(S.ooip.ooipMMSTB)} MMSTB، RF=${pct(S.ooip.recoveryFactor)}، متبقٍّ حتى الهدف ${fmt(S.ooip.remainingToTarget)} STB.`:`OOIP=${fmt(S.ooip.ooipMMSTB)} MMSTB, RF=${pct(S.ooip.recoveryFactor)}, remaining to target ${fmt(S.ooip.remainingToTarget)} STB.`):"");
+ const priceCtx=has(q,["أسعار","سعر","price","prices"]);
+ if(has(q,["آربس","arps","arps decline","eur to qe","eur حتى","eur الحالي","current eur","ما eur","estimated ultimate recovery"])||
+    (!priceCtx&&has(q,["decline curve","decline curves","decline rate","منحنى الانحدار","منحنيات الانحدار","انحدار الإنتاج","انحدار الانتاج","معدل الانحدار","الانحدار الأسي","الانحدار القطعي","الانحدار التوافقي","اشرح الانحدار","شرح الانحدار"]))||
+    (!priceCtx&&has(q,["الانحدار"])&&!has(q,["نفط","سوق","أسواق","بورصة","دولار","عملة","ذهب","أسهم"]))||
+    (has(q,["eur"])&&!priceCtx&&!has(q,["usd","exchange","euro","يورو","صرف","dollar","dollars"])&&!(has(q,["eur to"])&&!has(q,["eur to qe"]))))
+  return (ar?"انحدار آربس: أسي وقطعي وتوافقي بصيغ مغلقة دقيقة لـq(t) وNp، وEUR حتى المعدل الاقتصادي qe. ":"Arps decline: exponential, hyperbolic and harmonic with exact closed forms for q(t) and Np, and EUR to the economic limit qe. ")+(S.arps?(ar?`EUR الحالي ${fmt(S.arps.eurToQe)} STB وزمن الوصول إلى qe ${fmt(S.arps.timeToQeMonths)} شهراً.`:`Current EUR is ${fmt(S.arps.eurToQe)} STB and time to qe is ${fmt(S.arps.timeToQeMonths)} months.`):"");
+ if(has(q,["هورنر","horner","اختبار بئر","well test","عامل السكين","سكين هورنر","skin factor","horner skin","بناء الضغط","pressure buildup"]))
+  return (ar?"هورنر يحلّل بناء الضغط: k من الميل m، وسكين S، وp* وri تقريبيان موسومان. ":"Horner analyses pressure buildup: k from slope m, skin S, and labelled approximate p* and ri. ")+(S.horner?(ar?`k=${fmt(S.horner.k)} mD، S=${fmt(S.horner.skin)}، p*≈${fmt(S.horner.pStarApprox)} psi.`:`k=${fmt(S.horner.k)} mD, S=${fmt(S.horner.skin)}, p*≈${fmt(S.horner.pStarApprox)} psi.`):"");
+ if(has(q,["كوري","corey","نفاذية نسبية","relative permeability","كسر تدفق","fractional flow","fw"]))
+  return (ar?"كوري يعطي krw وkro من التشبع المعياري، وfw كسر تدفق الماء بلا جاذبية ولا ضغط شعري (مبسط موسوم). ":"Corey gives krw and kro from normalised saturation, and fw is water fractional flow without gravity or capillary pressure (labelled simplified). ")+(S.corey?(ar?`fw=${pct(S.corey.fw)} ونقطة التساوي عند Sw=${fmt(S.corey.crossoverSw,3)}.`:`fw=${pct(S.corey.fw)} and crossover at Sw=${fmt(S.corey.crossoverSw,3)}.`):"");
+ if(has(q,["csv"]))return csvAnswer();
+ if(has(q,["أرقامي","أرقام لوحتي","أرقام اللوحة","لوحة التحكم","current numbers","my numbers","dashboard numbers","current dashboard"]))
+  {
+  const parts=[];
+  if(S.darcy)parts.push("q="+fmt(S.darcy.q)+" STB/d");
+  if(S.ooip)parts.push("OOIP="+fmt(S.ooip.ooipMMSTB)+" MMSTB");
+  if(S.arps)parts.push("EUR="+fmt(S.arps.eurToQe)+" STB");
+  if(S.horner)parts.push("k="+fmt(S.horner.k)+" mD, S="+fmt(S.horner.skin));
+  if(S.corey)parts.push("fw="+pct(S.corey.fw));
+  if(S.prodcsv)parts.push("Di="+fmt(S.prodcsv.DiPerMonth,4)+(S.prodcsv.syntheticSample?(ar?" (عيّنة اصطناعية)":" (synthetic sample)"):""));
+  if(!parts.length)return ar?"لا توجد أرقام صالحة حالياً — كل الأقسام بمدخلات غير صالحة أو فيض عددي. صحّح أي قسم وسأعرض أرقامك.":"No valid numbers right now — every section has invalid inputs or numerical overflow. Fix any section and I will show your numbers.";
+  return (ar?"أرقام لوحتك الحالية: ":"Your current dashboard numbers: ")+parts.join(" · ");
+ }
+ if(has(q,["تواصل","معلومات التواصل","contact info","contact details","انستغرام","انستقرام","instagram","رقم هاتف","رقم الهاتف","هاتف المطور","phone number","developer phone","your phone"]))
+  return ar?"المطور مرتضى — إنستغرام @hd34، هاتف +17633422732 و+447576061496.":"Developer Mortada — Instagram @hd34, phone +17633422732 and +447576061496.";
+ if(has(q,["كيف أستخدم","كيف استخدم","طريقة الاستخدام","how do i use","how to use"]))
+  return ar?"غيّر أي مدخل في الأقسام الستة فتتحدث النتائج واللوحة والرسوم فوراً، صدّر JSON/CSV من اللوحة، والصق CSV في قسم تحليل الإنتاج. كل قسم يذكر حدود نموذجه.":"Change any input in the six sections and results, dashboard and charts update instantly; export JSON/CSV from the dashboard; paste CSV in the production section. Each section states its model limits.";
+ return null;
+}
+async function askSab(q){
+ if(!q.trim())return;
+ sabStarted=true;sabMsg(q,"user");const priorHistory=sabHistory.slice(-10);sabHistory.push({role:"user",content:q});
+ const local=localAnswer(q);
+ if(local){sabMsg(local,"bot");sabHistory.push({role:"assistant",content:local});return}
+ const thinking=sabMsg(T[lang].thinking,"bot");
+ try{
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({message:q,project:"LAB 32 Petroleum & Reservoir Engineering Lab",lang,history:priorHistory})});
+  clearTimeout(timer);
+  const data=await res.json().catch(()=>({}));
+  const reply=(res.ok&&typeof data.reply==="string"&&data.reply.trim())?data.reply:T[lang].unavail;
+  thinking.textContent=reply;sabHistory.push({role:"assistant",content:reply});
+ }catch(e){thinking.textContent=T[lang].unavail}
+ $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+}
+$("sabBtn").addEventListener("click",()=>{
+ const p=$("sabPanel"),open=!p.classList.contains("open");
+ p.classList.toggle("open",open);$("sabBtn").setAttribute("aria-expanded",String(open));
+ if(open&&!$("sabMsgs").children.length)sabMsg(T[lang].hello,"bot");
+ if(open)$("sabInput").focus();
+});
+$("sabClose").addEventListener("click",()=>{$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus()});
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";askSab(v)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open")){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus()}});
+function moveEyes(x,y){
+ const r=$("sabBtn").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,m=Math.min(4,d/40);
+ document.querySelectorAll(".pupil").forEach(p=>p.style.transform=`translate(${dx/d*m}px,${dy/d*m}px)`);
+}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ addEventListener("pointermove",e=>moveEyes(e.clientX,e.clientY),{passive:true});
+ addEventListener("touchmove",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+}
+/* Hero animation: derrick, rocking pumpjack, flowing pipeline dots, decline curve (visible immediately) */
+(function(){
+ const cv=$("heroCanvas"),g=cv.getContext("2d");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let W=0,H=0,t0=performance.now(),running=false;
+ function size(){const dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);if(reduced)frame(performance.now())}
+ addEventListener("resize",size);
+ function frame(now){
+  const t=(now-t0)/1000;g.clearRect(0,0,W,H);
+  const grad=g.createLinearGradient(0,0,W,H);grad.addColorStop(0,"rgba(52,211,153,.14)");grad.addColorStop(.5,"rgba(125,211,252,.10)");grad.addColorStop(1,"rgba(192,132,252,.16)");
+  g.fillStyle=grad;g.fillRect(0,0,W,H);
+  const gy=H*0.82;
+  /* reservoir layers */
+  const layers=["rgba(251,191,36,.16)","rgba(52,211,153,.20)","rgba(125,211,252,.22)","rgba(192,132,252,.16)"];
+  layers.forEach((c,i)=>{g.fillStyle=c;const y=gy+i*(H*0.045);g.beginPath();g.moveTo(0,y);
+   for(let x=0;x<=W;x+=24)g.lineTo(x,y+Math.sin(x*0.012+t*0.7+i)*3);
+   g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill()});
+  /* derrick left */
+  const dx=W*0.16,top=H*0.12;
+  g.strokeStyle="#7dd3fc";g.lineWidth=2.6;g.beginPath();
+  g.moveTo(dx-44,gy);g.lineTo(dx,top);g.lineTo(dx+44,gy);g.moveTo(dx-30,gy-(gy-top)*0.38);g.lineTo(dx+30,gy-(gy-top)*0.38);
+  g.moveTo(dx-17,gy-(gy-top)*0.68);g.lineTo(dx+17,gy-(gy-top)*0.68);
+  g.moveTo(dx-44,gy);g.lineTo(dx+17,gy-(gy-top)*0.68);g.moveTo(dx+44,gy);g.lineTo(dx-17,gy-(gy-top)*0.68);g.stroke();
+  const hookY=top+((t*26)%(gy-top-24));
+  g.strokeStyle="rgba(251,191,36,.85)";g.lineWidth=2;g.beginPath();g.moveTo(dx,top);g.lineTo(dx,hookY);g.stroke();
+  g.fillStyle="#fbbf24";g.beginPath();g.arc(dx,hookY+5,5,0,7);g.fill();
+  /* pumpjack centre */
+  const px=W*0.52,py=gy,rock=Math.sin(t*1.9)*0.16;
+  g.strokeStyle="#34d399";g.lineWidth=3;g.beginPath();
+  g.moveTo(px-30,py);g.lineTo(px,py-62);g.lineTo(px+30,py);g.moveTo(px-38,py);g.lineTo(px+38,py);g.stroke();
+  g.save();g.translate(px,py-62);g.rotate(rock);
+  g.strokeStyle="#a7f3d0";g.lineWidth=4;g.beginPath();g.moveTo(-58,0);g.lineTo(58,0);g.stroke();
+  g.fillStyle="#34d399";g.beginPath();g.arc(60,4,11,0,7);g.fill();
+  g.fillStyle="#c084fc";g.fillRect(-72,-12,16,24);g.restore();
+  const rodY=py-62+Math.sin(rock)*58;
+  g.strokeStyle="rgba(238,246,255,.8)";g.lineWidth=2;g.beginPath();g.moveTo(px+58*Math.cos(rock),rodY);g.lineTo(px+58,py);g.stroke();
+  /* pipeline with flowing dots */
+  const pipeY=gy-14;g.strokeStyle="rgba(125,211,252,.6)";g.lineWidth=3;g.beginPath();g.moveTo(dx+44,pipeY);g.lineTo(W*0.96,pipeY);g.stroke();
+  for(let i=0;i<16;i++){const x=dx+44+((t*70+i*(W*0.72/16))%(W*0.72));
+   g.fillStyle=i%3===0?"#fbbf24":i%3===1?"#34d399":"#7dd3fc";
+   g.beginPath();g.arc(x,pipeY,4.6,0,7);g.fill()}
+  /* decline curve right */
+  g.strokeStyle="#c084fc";g.lineWidth=2.6;g.beginPath();
+  for(let i=0;i<=40;i++){const u=i/40,x=W*0.70+u*W*0.25,y=H*0.16+(1-Math.exp(-3*u))*H*0.34;i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();
+  const du=(t*0.14)%1,dxx=W*0.70+du*W*0.25,dyy=H*0.16+(1-Math.exp(-3*du))*H*0.34;
+  g.fillStyle="#f472b6";g.beginPath();g.arc(dxx,dyy,5.5,0,7);g.fill();
+  /* pressure gauge */
+  const gx=W*0.86,gyy=H*0.66,gr=Math.min(34,H*0.13);
+  g.strokeStyle="rgba(238,246,255,.75)";g.lineWidth=2.4;g.beginPath();g.arc(gx,gyy,gr,Math.PI*0.75,Math.PI*2.25);g.stroke();
+  const ang=Math.PI*0.75+(0.5+0.42*Math.sin(t*1.3))*Math.PI*1.5;
+  g.strokeStyle="#fbbf24";g.beginPath();g.moveTo(gx,gyy);g.lineTo(gx+Math.cos(ang)*gr*0.85,gyy+Math.sin(ang)*gr*0.85);g.stroke();
+  g.fillStyle="#fbbf24";g.beginPath();g.arc(gx,gyy,4,0,7);g.fill();
+  /* orbit ring */
+  g.strokeStyle="rgba(192,132,252,.5)";g.lineWidth=2;g.beginPath();
+  g.ellipse(W/2,H*0.30,W*0.32,H*0.20,t*0.22,0,7);g.stroke();
+  if(!reduced&&!document.hidden){requestAnimationFrame(frame)}else{running=false}
+ }
+ function start(){if(running)return;running=true;requestAnimationFrame(frame)}
+ size();start();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduced)start()});
+})();
+$("csvText").value=SAMPLE_CSV;globalThis.__csvSynthetic=true;
+applyLang("ar");updateScroll();
+log(T.ar.ready);
+</script>
+</body>
+</html>
